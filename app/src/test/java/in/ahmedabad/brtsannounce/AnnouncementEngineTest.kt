@@ -60,23 +60,23 @@ class AnnouncementEngineTest {
         val first = engine.evaluate(snap(stopX, stopY, 200.0, 350.0, 1_000L))
         assertEquals(1, first.size)
         assertTrue(first[0] is AnnouncementEvent.NearestChanged)
-        assertEquals("Abhi Nehrunagar, agla Jhansi Ki Rani", first[0].displayText)
+        assertEquals("Janmarg station, Nehrunagar. Next Janmarg station, Jhansi Ki Rani", first[0].displayText)
 
-        // ~200m before Y -> "Agla station Y"
+        // ~200m before Y -> "Next Janmarg station, Y"
         val approach = engine.evaluate(snap(stopX, stopY, 350.0, 195.0, 10_000L))
         assertEquals(1, approach.size)
         assertTrue(approach[0] is AnnouncementEvent.Approach)
-        assertEquals("Agla station Jhansi Ki Rani", approach[0].displayText)
+        assertEquals("Next Janmarg station, Jhansi Ki Rani", approach[0].displayText)
 
         // Still ~150m before Y -> must NOT spam approach again
         val approachRepeat = engine.evaluate(snap(stopX, stopY, 400.0, 150.0, 15_000L))
         assertTrue(approachRepeat.isEmpty())
 
-        // Arrive at Y (<= 55m) -> "Station Y aa gaya"
+        // Arrive at Y (<= 55m) -> "Janmarg station, Y"
         val arrival = engine.evaluate(snap(stopY, stopZ, 30.0, 420.0, 25_000L))
         assertEquals(1, arrival.size)
         assertTrue(arrival[0] is AnnouncementEvent.Arrival)
-        assertEquals("Station Jhansi Ki Rani aa gaya", arrival[0].displayText)
+        assertEquals("Janmarg station, Jhansi Ki Rani", arrival[0].displayText)
 
         // Dwell at Y -> must NOT repeat arrival
         val dwell = engine.evaluate(snap(stopY, stopZ, 25.0, 420.0, 30_000L))
@@ -88,12 +88,12 @@ class AnnouncementEngineTest {
         val engine = AnnouncementEngine()
 
         val initial = engine.evaluate(snap(stopX, stopY, 150.0, 350.0, 1_000L))
-        assertEquals("Abhi Nehrunagar, agla Jhansi Ki Rani", initial.single().displayText)
+        assertEquals("Janmarg station, Nehrunagar. Next Janmarg station, Jhansi Ki Rani", initial.single().displayText)
 
         // Rider jumps past stop Y (e.g. GPS resumed after tunnel) without hitting 55m arrival circle
         val jump = engine.evaluate(snap(stopY, stopZ, 110.0, 340.0, 20_000L))
         assertEquals(1, jump.size)
         assertTrue(jump[0] is AnnouncementEvent.NearestChanged)
-        assertEquals("Abhi Jhansi Ki Rani, agla Shivranjani", jump[0].displayText)
+        assertEquals("Janmarg station, Jhansi Ki Rani. Next Janmarg station, Shivranjani", jump[0].displayText)
     }
 }

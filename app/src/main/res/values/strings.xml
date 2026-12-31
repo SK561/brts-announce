@@ -31,9 +31,9 @@
     <string name="value_next_with_dist">%1$s · %2$d m</string>
 
     <!-- Spoken text equivalents displayed on screen for TalkBack & captions -->
-    <string name="phrase_approach">Agla station %1$s</string>
-    <string name="phrase_arrival">Station %1$s aa gaya</string>
-    <string name="phrase_nearest_change">Abhi %1$s, agla %2$s</string>
+    <string name="phrase_approach">Next Janmarg station, %1$s</string>
+    <string name="phrase_arrival">Janmarg station, %1$s</string>
+    <string name="phrase_nearest_change">Janmarg station, %1$s. Next Janmarg station, %2$s</string>
 
     <!-- Permission messages -->
     <string name="permission_needed_title">Location permission required</string>

@@ -160,11 +160,9 @@ class ClipAnnouncementPlayer(context: Context) {
             is AnnouncementEvent.Approach -> listOf("audio/approach/${event.audioSlug}.ogg")
             is AnnouncementEvent.Arrival -> listOf("audio/arrival/${event.audioSlug}.ogg")
             is AnnouncementEvent.NearestChanged -> listOf(
-                "audio/common/abhi.ogg",
-                "audio/name/${event.currentAudioSlug}.ogg",
+                "audio/arrival/${event.currentAudioSlug}.ogg",
                 "audio/common/pause.ogg",
-                "audio/common/agla.ogg",
-                "audio/name/${event.nextAudioSlug}.ogg"
+                "audio/approach/${event.nextAudioSlug}.ogg"
             )
         }
     }

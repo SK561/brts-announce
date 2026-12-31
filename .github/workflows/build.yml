@@ -49,12 +49,11 @@ jobs:
           assert m["channels"] == 1
           assert m["bitrate_bps"] == 24000
           assert m["station_count"] == 195, m["station_count"]
-          for sub in ("approach", "arrival", "name"):
+          for sub in ("approach", "arrival"):
               cnt = len(list((audio / sub).glob("*.ogg")))
               assert cnt == 195, f"{sub}: expected 195, got {cnt}"
-          for c in ("abhi", "agla", "pause"):
-              p = audio / "common" / f"{c}.ogg"
-              assert p.is_file() and p.stat().st_size > 0, f"Missing {p}"
+          p = audio / "common" / "pause.ogg"
+          assert p.is_file() and p.stat().st_size > 0, f"Missing {p}"
           print(f"Verified {m['station_count']} stations ({m['total_bytes'] / (1024*1024):.2f} MB), voice={m['voice']}")
           EOF
           ffprobe -v error -show_entries stream=codec_name,channels,sample_rate -show_entries format=duration,size -of default=noprint_wrappers=1 app/src/main/assets/audio/approach/maninagar.ogg
@@ -105,10 +104,15 @@ jobs:
       - name: Publish debug APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-debug
-          name: BRTS Announce v1.0.0 (Google Translate Hindi Voice)
+          tag_name: v1.0.1-debug
+          name: BRTS Announce v1.0.1 (Janmarg Style · Google Translate Hindi Voice)
           body: |
             Automated build of **BRTS Announce (Ahmedabad)** with all **584 BRT stops**, **109 route JSON files**, and bundled **Google Translate Indian Hindi (`gTTS`, `hi`, `co.in`) Ogg Opus 24 kbps mono** voice clips (no device TTS).
+
+            Announcements:
+            - At stop: **"Janmarg station, X"** (`जनमार्ग स्टेशन, X`)
+            - ~200m before stop: **"Next Janmarg station, Y"** (`नेक्स्ट जनमार्ग स्टेशन, Y`)
+            - Stop change / Repeat: **"Janmarg station, X. Next Janmarg station, Y"**
 
             Install `app-debug.apk` on Android 8.0+ (API 26–35).
           files: app/build/outputs/apk/debug/app-debug.apk

@@ -11,9 +11,9 @@ No route selection, no screen navigation, and **zero device text-to-speech**.
 - **Zero-navigation single screen**: Start or stop announcements with one large high-contrast button, plus a single **Announce current stop** repeat control.
 - **Automatic route & direction inference** ([`RouteMatcher.kt`](app/src/main/java/in/ahmedabad/brtsannounce/engine/RouteMatcher.kt)): Matches the live GPS track against all 109 BRTS route variants using bounding-box filtering, corridor proximity, travel heading alignment (to separate paired `U`/`D` directions), monotonic stop progression, and switch hysteresis.
 - **Real-time stop announcements** ([`AnnouncementEngine.kt`](app/src/main/java/in/ahmedabad/brtsannounce/engine/AnnouncementEngine.kt)):
-  - **`Agla station Y`** — ~200 metres before the next stop (`audio/approach/<slug>.ogg`)
-  - **`Station Y aa gaya`** — at the stop, within 55 metres (`audio/arrival/<slug>.ogg`)
-  - **`Abhi Y, agla Z`** — when the nearest/current stop changes (`common/abhi.ogg` → `name/<Y>.ogg` → `common/pause.ogg` → `common/agla.ogg` → `name/<Z>.ogg`)
+  - **`Janmarg station, X`** — at the stop, within 55 metres (`audio/arrival/<slug>.ogg` → *"जनमार्ग स्टेशन, X"*)
+  - **`Next Janmarg station, Y`** — ~200 metres before the next stop (`audio/approach/<slug>.ogg` → *"नेक्स्ट जनमार्ग स्टेशन, Y"*)
+  - **`Janmarg station, X. Next Janmarg station, Y`** — when the nearest/current stop changes or on **Repeat** (`audio/arrival/<X>.ogg` → `audio/common/pause.ogg` → `audio/approach/<Y>.ogg`)
 - **Pre-recorded Opus audio only** ([`ClipAnnouncementPlayer.kt`](app/src/main/java/in/ahmedabad/brtsannounce/audio/ClipAnnouncementPlayer.kt)): Uses **Media3 ExoPlayer** with audio-focus ducking (`USAGE_ASSISTANCE_NAVIGATION_GUIDANCE` + `AUDIO_CONTENT_TYPE_SPEECH`) and uncompressed `.ogg` APK assets.
 - **Screen-off operation** ([`BrtsForegroundService.kt`](app/src/main/java/in/ahmedabad/brtsannounce/service/BrtsForegroundService.kt)): Runs a foreground location service (`FOREGROUND_SERVICE_LOCATION`) with `FusedLocationProviderClient` and a brief partial wake lock during clip playback. Notification includes **Repeat** and **Stop** actions.
 - **TalkBack-first accessibility**: Every control has explicit `contentDescription` / `stateDescription`, live status uses `accessibilityLiveRegion`, minimum touch targets are ≥ 56 dp (primary button 116 dp), and every press emits a haptic tick.
@@ -35,10 +35,9 @@ brts-announce/
 │       │   │   ├── routes/*.json        # 109 route files (one JSON file per route)
 │       │   │   └── audio/
 │       │   │       ├── manifest.json    # Codec/voice metadata & clip inventory
-│       │   │       ├── common/          # abhi.ogg, agla.ogg, pause.ogg
-│       │   │       ├── approach/        # 195 clips: "अगला स्टेशन Y"
-│       │   │       ├── arrival/         # 195 clips: "स्टेशन Y आ गया"
-│       │   │       └── name/            # 195 clips: "Y" (for "Abhi Y, agla Z")
+│       │   │       ├── common/          # pause.ogg (220ms silence separator)
+│       │   │       ├── arrival/         # 195 clips: "जनमार्ग स्टेशन, X"
+│       │   │       └── approach/        # 195 clips: "नेक्स्ट जनमार्ग स्टेशन, Y"
 │       │   ├── java/in/ahmedabad/brtsannounce/
 │       │   │   ├── BrtsAnnounceApp.kt
 │       │   │   ├── audio/ClipAnnouncementPlayer.kt

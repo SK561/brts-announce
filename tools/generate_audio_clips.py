@@ -4,27 +4,17 @@ Generate bundled pre-recorded Hindi Ogg Opus (24 kbps, mono, 48 kHz) audio clips
 for BRTS Announce.
 
 Zero device TTS is used at runtime. For each unique station slug, this script builds:
-  - audio/approach/<slug>.ogg  : "अगला स्टेशन <name>"   (~200m before stop)
-  - audio/arrival/<slug>.ogg   : "स्टेशन <name> आ गया"  (at the stop)
-  - audio/name/<slug>.ogg      : "<name>"               (composed for "Abhi Y, agla Z")
-And common phrase clips:
-  - audio/common/abhi.ogg      : "अभी"
-  - audio/common/agla.ogg      : "अगला"
-  - audio/common/pause.ogg     : 120ms silence separator
+  - audio/arrival/<slug>.ogg   : "जनमार्ग स्टेशन, <name>"       ("Janmarg station, X")
+  - audio/approach/<slug>.ogg  : "नेक्स्ट जनमार्ग स्टेशन, <name>" ("Next Janmarg station, Y")
+And a natural sentence pause separator:
+  - audio/common/pause.ogg     : 220ms silence
+
+When the nearest/current stop changes (or on Repeat), the app chains:
+  arrival/<X>.ogg -> common/pause.ogg -> approach/<Y>.ogg
+producing: "Janmarg station, X. Next Janmarg station, Y."
 
 Default voice engine: Google Translate online Hindi voice (gTTS, lang="hi", tld="co.in").
 Also supports edge-tts and local Piper Hindi ONNX models.
-
-Usage (Google Translate Hindi online voice):
-    pip install gTTS
-    python3 tools/generate_audio_clips.py --engine gtts
-
-Usage (edge-tts):
-    pip install edge-tts
-    python3 tools/generate_audio_clips.py --engine edge-tts --voice hi-IN-SwaraNeural
-
-Offline placeholder mode:
-    python3 tools/generate_audio_clips.py --placeholders
 """
 
 from __future__ import annotations
@@ -48,6 +38,7 @@ DEFAULT_HINDI_MAP = Path(__file__).resolve().parent / "station_hindi_names.json"
 SAMPLE_RATE = 48000
 BIT_RATE = 24000
 FRAME_SIZE = 960  # 20ms at 48kHz
+PAUSE_SECONDS = 0.22
 
 
 def encode_pcm_to_opus_pyav(samples: list[int], out_path: Path) -> float:
@@ -101,13 +92,29 @@ def make_tone_samples(notes: list[tuple[float, float, float]], gap_s: float = 0.
     return samples
 
 
+def make_silence_ogg(out_path: Path, seconds: float = PAUSE_SECONDS) -> float:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.which("ffmpeg"):
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-f", "lavfi", "-i", f"anullsrc=r={SAMPLE_RATE}:cl=mono",
+                "-t", str(seconds),
+                "-c:a", "libopus", "-b:a", "24k",
+                str(out_path),
+            ],
+            check=True,
+        )
+        return seconds
+    return encode_pcm_to_opus_pyav([0] * int(SAMPLE_RATE * seconds), out_path)
+
+
 def transcode_to_opus(src_audio: Path, dst_ogg: Path, trim_silence: bool = True) -> float:
     """Transcode any audio file to normalized Ogg Opus 24 kbps mono 48kHz."""
     dst_ogg.parent.mkdir(parents=True, exist_ok=True)
     if shutil.which("ffmpeg"):
         filters = []
         if trim_silence:
-            # Trim excess leading/trailing silence so chained phrases sound natural
             filters.append(
                 "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,"
                 "areverse,"
@@ -128,6 +135,9 @@ def transcode_to_opus(src_audio: Path, dst_ogg: Path, trim_silence: bool = True)
             str(dst_ogg),
         ]
         subprocess.run(cmd, check=True)
+        # Fallback without silenceremove if clip became suspiciously tiny
+        if dst_ogg.stat().st_size < 500 and trim_silence:
+            return transcode_to_opus(src_audio, dst_ogg, trim_silence=False)
         probe = shutil.which("ffprobe")
         if probe:
             out = subprocess.check_output(
@@ -162,7 +172,7 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path, rate: str = "-5%"
 
 
 def synth_gtts(text: str, out_mp3: Path, tld: str = "co.in", retries: int = 6) -> None:
-    """Synthesize Hindi speech via Google Translate TTS with retry & backoff."""
+    """Synthesize Hindi speech via Google Translate TTS with retry & exponential backoff."""
     from gtts import gTTS
 
     last_err: Exception | None = None
@@ -203,30 +213,32 @@ def load_stations(assets_dir: Path, scope: str) -> list[tuple[str, str]]:
     return sorted(seen.items(), key=lambda x: x[0])
 
 
+def clean_obsolete_dirs(audio_dir: Path) -> None:
+    """Remove obsolete name/ and abhi/agla clips from the previous phrase scheme."""
+    shutil.rmtree(audio_dir / "name", ignore_errors=True)
+    for obsolete in ("abhi.ogg", "agla.ogg"):
+        p = audio_dir / "common" / obsolete
+        if p.exists():
+            p.unlink()
+
+
 def generate_placeholders(
     stations: list[tuple[str, str]],
     hindi_map: dict[str, str],
     audio_dir: Path,
 ) -> dict:
     """Generate valid Ogg Opus 24 kbps mono placeholder chimes for offline verification."""
-    common_defs = {
-        "abhi": make_tone_samples([(523.25, 0.14, 0.22)]),
-        "agla": make_tone_samples([(659.25, 0.14, 0.22)]),
-        "pause": [0] * int(SAMPLE_RATE * 0.12),
-    }
-    common_meta = {}
-    for key, pcm in common_defs.items():
-        path = audio_dir / "common" / f"{key}.ogg"
-        dur = encode_pcm_to_opus_pyav(pcm, path)
-        common_meta[key] = {"file": f"audio/common/{key}.ogg", "duration_s": dur}
+    clean_obsolete_dirs(audio_dir)
+    pause_path = audio_dir / "common" / "pause.ogg"
+    pause_dur = make_silence_ogg(pause_path, PAUSE_SECONDS)
+    common_meta = {"pause": {"file": "audio/common/pause.ogg", "duration_s": pause_dur}}
+    total_bytes = pause_path.stat().st_size
 
     stations_meta = {}
-    total_bytes = sum((audio_dir / "common" / f"{k}.ogg").stat().st_size for k in common_defs)
     for idx, (slug, eng_name) in enumerate(stations):
         base_hz = 440.0 + (idx % 12) * 20.0
         approach_path = audio_dir / "approach" / f"{slug}.ogg"
         arrival_path = audio_dir / "arrival" / f"{slug}.ogg"
-        name_path = audio_dir / "name" / f"{slug}.ogg"
 
         d_app = encode_pcm_to_opus_pyav(
             make_tone_samples([(base_hz, 0.12, 0.22), (base_hz * 1.25, 0.16, 0.24)]),
@@ -236,24 +248,24 @@ def generate_placeholders(
             make_tone_samples([(base_hz * 1.25, 0.12, 0.24), (base_hz, 0.18, 0.22)]),
             arrival_path,
         )
-        d_nam = encode_pcm_to_opus_pyav(
-            make_tone_samples([(base_hz * 1.12, 0.12, 0.20)]),
-            name_path,
-        )
-        total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size + name_path.stat().st_size
+        total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size
         stations_meta[slug] = {
             "name": eng_name,
             "hindi": hindi_map.get(eng_name, eng_name),
             "approach": f"audio/approach/{slug}.ogg",
             "arrival": f"audio/arrival/{slug}.ogg",
-            "name_clip": f"audio/name/{slug}.ogg",
-            "durations_s": {"approach": d_app, "arrival": d_arr, "name": d_nam},
+            "durations_s": {"approach": d_app, "arrival": d_arr},
         }
 
     return {
         "placeholder": True,
         "engine": "placeholder-chime",
         "voice": "PLACEHOLDER_RUN_GENERATE_AUDIO_CLIPS_PY",
+        "phrases": {
+            "arrival": "Janmarg station, {station}",
+            "approach": "Next Janmarg station, {station}",
+            "nearest_change": "Janmarg station, {current}. Next Janmarg station, {next}",
+        },
         "codec": "opus",
         "container": "ogg",
         "bitrate_bps": BIT_RATE,
@@ -264,23 +276,6 @@ def generate_placeholders(
         "common": common_meta,
         "stations": stations_meta,
     }
-
-
-def make_silence_ogg(out_path: Path, seconds: float = 0.12) -> float:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    if shutil.which("ffmpeg"):
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-f", "lavfi", "-i", f"anullsrc=r={SAMPLE_RATE}:cl=mono",
-                "-t", str(seconds),
-                "-c:a", "libopus", "-b:a", "24k",
-                str(out_path),
-            ],
-            check=True,
-        )
-        return seconds
-    return encode_pcm_to_opus_pyav([0] * int(SAMPLE_RATE * seconds), out_path)
 
 
 async def generate_real_voice(
@@ -294,10 +289,8 @@ async def generate_real_voice(
     piper_model: str | None,
 ) -> dict:
     """Synthesize every phrase with a single consistent Hindi voice and encode to Opus 24 kbps mono."""
-    common_phrases = {
-        "abhi": "अभी",
-        "agla": "अगला",
-    }
+    clean_obsolete_dirs(audio_dir)
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
 
@@ -318,40 +311,31 @@ async def generate_real_voice(
                 raise ValueError(f"Unknown engine: {engine}")
             return transcode_to_opus(raw_path, dst_ogg, trim_silence=True)
 
-        common_meta = {}
-        for key, text in common_phrases.items():
-            path = audio_dir / "common" / f"{key}.ogg"
-            dur = await synth_one(text, path)
-            common_meta[key] = {"file": f"audio/common/{key}.ogg", "text": text, "duration_s": dur}
-
         pause_path = audio_dir / "common" / "pause.ogg"
-        pause_dur = make_silence_ogg(pause_path, 0.12)
-        common_meta["pause"] = {"file": "audio/common/pause.ogg", "duration_s": pause_dur}
+        pause_dur = make_silence_ogg(pause_path, PAUSE_SECONDS)
+        common_meta = {"pause": {"file": "audio/common/pause.ogg", "duration_s": pause_dur}}
+        total_bytes = pause_path.stat().st_size
 
         stations_meta = {}
-        total_bytes = sum((audio_dir / "common" / f"{k}.ogg").stat().st_size for k in common_meta)
         total = len(stations)
         for idx, (slug, eng_name) in enumerate(stations, start=1):
             hi = hindi_map.get(eng_name, eng_name)
-            approach_text = f"अगला स्टेशन {hi}"
-            arrival_text = f"स्टेशन {hi} आ गया"
+            arrival_text = f"जनमार्ग स्टेशन, {hi}"
+            approach_text = f"नेक्स्ट जनमार्ग स्टेशन, {hi}"
 
-            approach_path = audio_dir / "approach" / f"{slug}.ogg"
             arrival_path = audio_dir / "arrival" / f"{slug}.ogg"
-            name_path = audio_dir / "name" / f"{slug}.ogg"
+            approach_path = audio_dir / "approach" / f"{slug}.ogg"
 
-            d_app = await synth_one(approach_text, approach_path)
             d_arr = await synth_one(arrival_text, arrival_path)
-            d_nam = await synth_one(hi, name_path)
+            d_app = await synth_one(approach_text, approach_path)
 
-            total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size + name_path.stat().st_size
+            total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size
             stations_meta[slug] = {
                 "name": eng_name,
                 "hindi": hi,
                 "approach": f"audio/approach/{slug}.ogg",
                 "arrival": f"audio/arrival/{slug}.ogg",
-                "name_clip": f"audio/name/{slug}.ogg",
-                "durations_s": {"approach": d_app, "arrival": d_arr, "name": d_nam},
+                "durations_s": {"approach": d_app, "arrival": d_arr},
             }
             if idx % 15 == 0 or idx == total:
                 print(f"Synthesized {idx}/{total} stations ({eng_name} -> {hi})", flush=True)
@@ -366,6 +350,11 @@ async def generate_real_voice(
         "placeholder": False,
         "engine": engine,
         "voice": voice_label,
+        "phrases": {
+            "arrival": "जनमार्ग स्टेशन, {station}",
+            "approach": "नेक्स्ट जनमार्ग स्टेशन, {station}",
+            "nearest_change": "जनमार्ग स्टेशन, {current}. नेक्स्ट जनमार्ग स्टेशन, {next}",
+        },
         "codec": "opus",
         "container": "ogg",
         "bitrate_bps": BIT_RATE,

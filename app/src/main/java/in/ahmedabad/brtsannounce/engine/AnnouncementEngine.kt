@@ -8,28 +8,28 @@ sealed class AnnouncementEvent {
     abstract val displayText: String
     abstract val priority: Int
 
-    /** "Agla station Y" (~200 m before stop Y). */
+    /** "Next Janmarg station, Y" (~200 m before stop Y). */
     data class Approach(
         val stopId: String,
         val stopName: String,
         val audioSlug: String,
         val distanceMeters: Int
     ) : AnnouncementEvent() {
-        override val displayText: String = "Agla station $stopName"
+        override val displayText: String = "Next Janmarg station, $stopName"
         override val priority: Int = 2
     }
 
-    /** "Station Y aa gaya" (at stop Y). */
+    /** "Janmarg station, Y" (at stop Y). */
     data class Arrival(
         val stopId: String,
         val stopName: String,
         val audioSlug: String
     ) : AnnouncementEvent() {
-        override val displayText: String = "Station $stopName aa gaya"
+        override val displayText: String = "Janmarg station, $stopName"
         override val priority: Int = 3
     }
 
-    /** "Abhi Y, agla Z" (when the nearest/current stop changes). */
+    /** "Janmarg station, Y. Next Janmarg station, Z" (when the nearest/current stop changes). */
     data class NearestChanged(
         val currentStopId: String,
         val currentStopName: String,
@@ -38,7 +38,7 @@ sealed class AnnouncementEvent {
         val nextStopName: String,
         val nextAudioSlug: String
     ) : AnnouncementEvent() {
-        override val displayText: String = "Abhi $currentStopName, agla $nextStopName"
+        override val displayText: String = "Janmarg station, $currentStopName. Next Janmarg station, $nextStopName"
         override val priority: Int = 1
     }
 }
