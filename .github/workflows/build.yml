@@ -2,7 +2,7 @@ name: Build BRTS Announce APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, Mastar ]
   workflow_dispatch:
 
 permissions:
