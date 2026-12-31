@@ -1,0 +1,2368 @@
+{
+  "placeholder": true,
+  "engine": "placeholder-chime",
+  "voice": "PLACEHOLDER_RUN_GENERATE_AUDIO_CLIPS_PY",
+  "codec": "opus",
+  "container": "ogg",
+  "bitrate_bps": 24000,
+  "channels": 1,
+  "sample_rate": 48000,
+  "station_count": 195,
+  "total_bytes": 582379,
+  "common": {
+    "abhi": {
+      "file": "audio/common/abhi.ogg",
+      "duration_s": 0.14
+    },
+    "agla": {
+      "file": "audio/common/agla.ogg",
+      "duration_s": 0.14
+    },
+    "pause": {
+      "file": "audio/common/pause.ogg",
+      "duration_s": 0.14
+    }
+  },
+  "stations": {
+    "adalaj_circle": {
+      "name": "Adalaj Circle",
+      "hindi": "अडालज सर्कल",
+      "approach": "audio/approach/adalaj_circle.ogg",
+      "arrival": "audio/arrival/adalaj_circle.ogg",
+      "name_clip": "audio/name/adalaj_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "adalaj_s_t_stand": {
+      "name": "Adalaj S.T. Stand",
+      "hindi": "अडालज एस टी स्टैंड",
+      "approach": "audio/approach/adalaj_s_t_stand.ogg",
+      "arrival": "audio/arrival/adalaj_s_t_stand.ogg",
+      "name_clip": "audio/name/adalaj_s_t_stand.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ahmedabad_domestic_airport": {
+      "name": "Ahmedabad Domestic Airport",
+      "hindi": "अहमदाबाद डोमेस्टिक एयरपोर्ट",
+      "approach": "audio/approach/ahmedabad_domestic_airport.ogg",
+      "arrival": "audio/arrival/ahmedabad_domestic_airport.ogg",
+      "name_clip": "audio/name/ahmedabad_domestic_airport.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "airport_circle": {
+      "name": "Airport Circle",
+      "hindi": "एयरपोर्ट सर्कल",
+      "approach": "audio/approach/airport_circle.ogg",
+      "arrival": "audio/arrival/airport_circle.ogg",
+      "name_clip": "audio/name/airport_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ajit_mill_char_rasta": {
+      "name": "Ajit Mill Char Rasta",
+      "hindi": "अजीत मिल चार रास्ता",
+      "approach": "audio/approach/ajit_mill_char_rasta.ogg",
+      "arrival": "audio/arrival/ajit_mill_char_rasta.ogg",
+      "name_clip": "audio/name/ajit_mill_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "akhbarnagar": {
+      "name": "Akhbarnagar",
+      "hindi": "अखबारनगर",
+      "approach": "audio/approach/akhbarnagar.ogg",
+      "arrival": "audio/arrival/akhbarnagar.ogg",
+      "name_clip": "audio/name/akhbarnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "amba_township": {
+      "name": "Amba Township",
+      "hindi": "अंबा टाउनशिप",
+      "approach": "audio/approach/amba_township.ogg",
+      "arrival": "audio/arrival/amba_township.ogg",
+      "name_clip": "audio/name/amba_township.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ambar_tower": {
+      "name": "Ambar Tower",
+      "hindi": "अंबर टावर",
+      "approach": "audio/approach/ambar_tower.ogg",
+      "arrival": "audio/arrival/ambar_tower.ogg",
+      "name_clip": "audio/name/ambar_tower.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ambli_gam": {
+      "name": "Ambli Gam",
+      "hindi": "आंबली गाम",
+      "approach": "audio/approach/ambli_gam.ogg",
+      "arrival": "audio/arrival/ambli_gam.ogg",
+      "name_clip": "audio/name/ambli_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "andhjan_mandal": {
+      "name": "Andhjan Mandal",
+      "hindi": "अंधजन मंडल",
+      "approach": "audio/approach/andhjan_mandal.ogg",
+      "arrival": "audio/arrival/andhjan_mandal.ogg",
+      "name_clip": "audio/name/andhjan_mandal.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "anjali": {
+      "name": "Anjali",
+      "hindi": "अंजलि",
+      "approach": "audio/approach/anjali.ogg",
+      "arrival": "audio/arrival/anjali.ogg",
+      "name_clip": "audio/name/anjali.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "antariksh_colony": {
+      "name": "Antariksh Colony",
+      "hindi": "अंतरिक्ष कॉलोनी",
+      "approach": "audio/approach/antariksh_colony.ogg",
+      "arrival": "audio/arrival/antariksh_colony.ogg",
+      "name_clip": "audio/name/antariksh_colony.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "arvind_mill": {
+      "name": "Arvind Mill",
+      "hindi": "अरविंद मिल",
+      "approach": "audio/approach/arvind_mill.ogg",
+      "arrival": "audio/arrival/arvind_mill.ogg",
+      "name_clip": "audio/name/arvind_mill.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ashok_mill": {
+      "name": "Ashok Mill",
+      "hindi": "अशोक मिल",
+      "approach": "audio/approach/ashok_mill.ogg",
+      "arrival": "audio/arrival/ashok_mill.ogg",
+      "name_clip": "audio/name/ashok_mill.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ashok_vatika": {
+      "name": "Ashok Vatika",
+      "hindi": "अशोक वाटिका",
+      "approach": "audio/approach/ashok_vatika.ogg",
+      "arrival": "audio/arrival/ashok_vatika.ogg",
+      "name_clip": "audio/name/ashok_vatika.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "astodiya_chakala": {
+      "name": "Astodiya Chakala",
+      "hindi": "अस्तोडिया चकला",
+      "approach": "audio/approach/astodiya_chakala.ogg",
+      "arrival": "audio/arrival/astodiya_chakala.ogg",
+      "name_clip": "audio/name/astodiya_chakala.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "astodiya_darwaja": {
+      "name": "Astodiya Darwaja",
+      "hindi": "अस्तोडिया दरवाजा",
+      "approach": "audio/approach/astodiya_darwaja.ogg",
+      "arrival": "audio/arrival/astodiya_darwaja.ogg",
+      "name_clip": "audio/name/astodiya_darwaja.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bapu_nagar_approach": {
+      "name": "Bapu Nagar Approach",
+      "hindi": "बापूनगर एप्रोच",
+      "approach": "audio/approach/bapu_nagar_approach.ogg",
+      "arrival": "audio/arrival/bapu_nagar_approach.ogg",
+      "name_clip": "audio/name/bapu_nagar_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "basant_bahar": {
+      "name": "Basant Bahar",
+      "hindi": "बसंत बहार",
+      "approach": "audio/approach/basant_bahar.ogg",
+      "arrival": "audio/arrival/basant_bahar.ogg",
+      "name_clip": "audio/name/basant_bahar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bethak": {
+      "name": "Bethak",
+      "hindi": "बैठक",
+      "approach": "audio/approach/bethak.ogg",
+      "arrival": "audio/arrival/bethak.ogg",
+      "name_clip": "audio/name/bethak.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhadaj_circle": {
+      "name": "Bhadaj Circle",
+      "hindi": "भाडज सर्कल",
+      "approach": "audio/approach/bhadaj_circle.ogg",
+      "arrival": "audio/arrival/bhadaj_circle.ogg",
+      "name_clip": "audio/name/bhadaj_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhairavnath_road": {
+      "name": "Bhairavnath Road",
+      "hindi": "भैरवनाथ रोड",
+      "approach": "audio/approach/bhairavnath_road.ogg",
+      "arrival": "audio/arrival/bhairavnath_road.ogg",
+      "name_clip": "audio/name/bhairavnath_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhavsar_hostel": {
+      "name": "Bhavsar Hostel",
+      "hindi": "भावसार हॉस्टल",
+      "approach": "audio/approach/bhavsar_hostel.ogg",
+      "arrival": "audio/arrival/bhavsar_hostel.ogg",
+      "name_clip": "audio/name/bhavsar_hostel.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhavya_park": {
+      "name": "Bhavya Park",
+      "hindi": "भव्य पार्क",
+      "approach": "audio/approach/bhavya_park.ogg",
+      "arrival": "audio/arrival/bhavya_park.ogg",
+      "name_clip": "audio/name/bhavya_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhulabhai_park": {
+      "name": "Bhulabhai Park",
+      "hindi": "भूलाभाई पार्क",
+      "approach": "audio/approach/bhulabhai_park.ogg",
+      "arrival": "audio/arrival/bhulabhai_park.ogg",
+      "name_clip": "audio/name/bhulabhai_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bhuyangdev": {
+      "name": "Bhuyangdev",
+      "hindi": "भूयंगदेव",
+      "approach": "audio/approach/bhuyangdev.ogg",
+      "arrival": "audio/arrival/bhuyangdev.ogg",
+      "name_clip": "audio/name/bhuyangdev.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bopal_approach": {
+      "name": "Bopal Approach",
+      "hindi": "बोपल एप्रोच",
+      "approach": "audio/approach/bopal_approach.ogg",
+      "arrival": "audio/arrival/bopal_approach.ogg",
+      "name_clip": "audio/name/bopal_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "bopal_gam": {
+      "name": "Bopal Gam",
+      "hindi": "बोपल गाम",
+      "approach": "audio/approach/bopal_gam.ogg",
+      "arrival": "audio/arrival/bopal_gam.ogg",
+      "name_clip": "audio/name/bopal_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "brt_workshop": {
+      "name": "BRT Workshop",
+      "hindi": "बी आर टी वर्कशॉप",
+      "approach": "audio/approach/brt_workshop.ogg",
+      "arrival": "audio/arrival/brt_workshop.ogg",
+      "name_clip": "audio/name/brt_workshop.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chandkheda_gam": {
+      "name": "Chandkheda Gam",
+      "hindi": "चांदखेड़ा गाम",
+      "approach": "audio/approach/chandkheda_gam.ogg",
+      "arrival": "audio/arrival/chandkheda_gam.ogg",
+      "name_clip": "audio/name/chandkheda_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chandola_lake": {
+      "name": "Chandola Lake",
+      "hindi": "चंदोला लेक",
+      "approach": "audio/approach/chandola_lake.ogg",
+      "arrival": "audio/arrival/chandola_lake.ogg",
+      "name_clip": "audio/name/chandola_lake.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chandranagar": {
+      "name": "Chandranagar",
+      "hindi": "चंद्रनगर",
+      "approach": "audio/approach/chandranagar.ogg",
+      "arrival": "audio/arrival/chandranagar.ogg",
+      "name_clip": "audio/name/chandranagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chhipa_society": {
+      "name": "Chhipa Society",
+      "hindi": "छीपा सोसाइटी",
+      "approach": "audio/approach/chhipa_society.ogg",
+      "arrival": "audio/arrival/chhipa_society.ogg",
+      "name_clip": "audio/name/chhipa_society.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chhotalal_ni_chali": {
+      "name": "Chhotalal ni Chali",
+      "hindi": "छोटालाल की चाली",
+      "approach": "audio/approach/chhotalal_ni_chali.ogg",
+      "arrival": "audio/arrival/chhotalal_ni_chali.ogg",
+      "name_clip": "audio/name/chhotalal_ni_chali.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "chittavan": {
+      "name": "Chittavan",
+      "hindi": "चित्तवन",
+      "approach": "audio/approach/chittavan.ogg",
+      "arrival": "audio/arrival/chittavan.ogg",
+      "name_clip": "audio/name/chittavan.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ctm_cross_road": {
+      "name": "CTM Cross Road",
+      "hindi": "सी टी एम क्रॉस रोड",
+      "approach": "audio/approach/ctm_cross_road.ogg",
+      "arrival": "audio/arrival/ctm_cross_road.ogg",
+      "name_clip": "audio/name/ctm_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "danilimda_char_rasta": {
+      "name": "Danilimda Char Rasta",
+      "hindi": "दाणीलीमड़ा चार रास्ता",
+      "approach": "audio/approach/danilimda_char_rasta.ogg",
+      "arrival": "audio/arrival/danilimda_char_rasta.ogg",
+      "name_clip": "audio/name/danilimda_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "danilimda_road": {
+      "name": "Danilimda Road",
+      "hindi": "दाणीलीमड़ा रोड",
+      "approach": "audio/approach/danilimda_road.ogg",
+      "arrival": "audio/arrival/danilimda_road.ogg",
+      "name_clip": "audio/name/danilimda_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "dcis_circle": {
+      "name": "DCIS Circle",
+      "hindi": "डी सी आई एस सर्कल",
+      "approach": "audio/approach/dcis_circle.ogg",
+      "arrival": "audio/arrival/dcis_circle.ogg",
+      "name_clip": "audio/name/dcis_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "delhi_darwaja": {
+      "name": "Delhi Darwaja",
+      "hindi": "दिल्ली दरवाजा",
+      "approach": "audio/approach/delhi_darwaja.ogg",
+      "arrival": "audio/arrival/delhi_darwaja.ogg",
+      "name_clip": "audio/name/delhi_darwaja.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "dhanush_dhari_mandir": {
+      "name": "Dhanush Dhari Mandir",
+      "hindi": "धनुषधारी मंदिर",
+      "approach": "audio/approach/dhanush_dhari_mandir.ogg",
+      "arrival": "audio/arrival/dhanush_dhari_mandir.ogg",
+      "name_clip": "audio/name/dhanush_dhari_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "dharnidhar_derasar": {
+      "name": "Dharnidhar Derasar",
+      "hindi": "धरणीधर देरासर",
+      "approach": "audio/approach/dharnidhar_derasar.ogg",
+      "arrival": "audio/arrival/dharnidhar_derasar.ogg",
+      "name_clip": "audio/name/dharnidhar_derasar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "express_highway_junction": {
+      "name": "Express Highway Junction",
+      "hindi": "एक्सप्रेस हाईवे जंक्शन",
+      "approach": "audio/approach/express_highway_junction.ogg",
+      "arrival": "audio/arrival/express_highway_junction.ogg",
+      "name_clip": "audio/name/express_highway_junction.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "g_c_s_hospital": {
+      "name": "G.C.S. Hospital",
+      "hindi": "जी सी एस हॉस्पिटल",
+      "approach": "audio/approach/g_c_s_hospital.ogg",
+      "arrival": "audio/arrival/g_c_s_hospital.ogg",
+      "name_clip": "audio/name/g_c_s_hospital.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "g_e_b_naroda": {
+      "name": "G.E.B (Naroda)",
+      "hindi": "जी ई बी नरोडा",
+      "approach": "audio/approach/g_e_b_naroda.ogg",
+      "arrival": "audio/arrival/g_e_b_naroda.ogg",
+      "name_clip": "audio/name/g_e_b_naroda.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "galaxy_signature": {
+      "name": "Galaxy Signature",
+      "hindi": "गैलेक्सी सिग्नेचर",
+      "approach": "audio/approach/galaxy_signature.ogg",
+      "arrival": "audio/arrival/galaxy_signature.ogg",
+      "name_clip": "audio/name/galaxy_signature.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gayatri_mandir": {
+      "name": "Gayatri Mandir",
+      "hindi": "गायत्री मंदिर",
+      "approach": "audio/approach/gayatri_mandir.ogg",
+      "arrival": "audio/arrival/gayatri_mandir.ogg",
+      "name_clip": "audio/name/gayatri_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "geeta_gauri_cinema": {
+      "name": "Geeta Gauri Cinema",
+      "hindi": "गीता गौरी सिनेमा",
+      "approach": "audio/approach/geeta_gauri_cinema.ogg",
+      "arrival": "audio/arrival/geeta_gauri_cinema.ogg",
+      "name_clip": "audio/name/geeta_gauri_cinema.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "geeta_mandir": {
+      "name": "Geeta Mandir",
+      "hindi": "गीता मंदिर",
+      "approach": "audio/approach/geeta_mandir.ogg",
+      "arrival": "audio/arrival/geeta_mandir.ogg",
+      "name_clip": "audio/name/geeta_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ghodasar": {
+      "name": "Ghodasar",
+      "hindi": "घोड़ासर",
+      "approach": "audio/approach/ghodasar.ogg",
+      "arrival": "audio/arrival/ghodasar.ogg",
+      "name_clip": "audio/name/ghodasar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ghuma_gam": {
+      "name": "Ghuma Gam",
+      "hindi": "घुमा गाम",
+      "approach": "audio/approach/ghuma_gam.ogg",
+      "arrival": "audio/arrival/ghuma_gam.ogg",
+      "name_clip": "audio/name/ghuma_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gota_cross_road": {
+      "name": "Gota Cross Road",
+      "hindi": "गोटा क्रॉस रोड",
+      "approach": "audio/approach/gota_cross_road.ogg",
+      "arrival": "audio/arrival/gota_cross_road.ogg",
+      "name_clip": "audio/name/gota_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gota_vasant_nagar_township": {
+      "name": "Gota Vasant Nagar Township",
+      "hindi": "गोटा वसंत नगर टाउनशिप",
+      "approach": "audio/approach/gota_vasant_nagar_township.ogg",
+      "arrival": "audio/arrival/gota_vasant_nagar_township.ogg",
+      "name_clip": "audio/name/gota_vasant_nagar_township.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "grid_station": {
+      "name": "Grid Station",
+      "hindi": "ग्रिड स्टेशन",
+      "approach": "audio/approach/grid_station.ogg",
+      "arrival": "audio/arrival/grid_station.ogg",
+      "name_clip": "audio/name/grid_station.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gujarat_high_court": {
+      "name": "Gujarat High Court",
+      "hindi": "गुजरात हाई कोर्ट",
+      "approach": "audio/approach/gujarat_high_court.ogg",
+      "arrival": "audio/arrival/gujarat_high_court.ogg",
+      "name_clip": "audio/name/gujarat_high_court.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gulbai_tekra_approach": {
+      "name": "Gulbai Tekra Approach",
+      "hindi": "गुलबाई टेकरा एप्रोच",
+      "approach": "audio/approach/gulbai_tekra_approach.ogg",
+      "arrival": "audio/arrival/gulbai_tekra_approach.ogg",
+      "name_clip": "audio/name/gulbai_tekra_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "gurudwara": {
+      "name": "Gurudwara",
+      "hindi": "गुरुद्वारा",
+      "approach": "audio/approach/gurudwara.ogg",
+      "arrival": "audio/arrival/gurudwara.ogg",
+      "name_clip": "audio/name/gurudwara.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "hanspura_gam": {
+      "name": "Hanspura Gam",
+      "hindi": "हंसपुरा गाम",
+      "approach": "audio/approach/hanspura_gam.ogg",
+      "arrival": "audio/arrival/hanspura_gam.ogg",
+      "name_clip": "audio/name/hanspura_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "hanspura_ring_road": {
+      "name": "Hanspura Ring Road",
+      "hindi": "हंसपुरा रिंग रोड",
+      "approach": "audio/approach/hanspura_ring_road.ogg",
+      "arrival": "audio/arrival/hanspura_ring_road.ogg",
+      "name_clip": "audio/name/hanspura_ring_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "hanuman_camp": {
+      "name": "Hanuman Camp",
+      "hindi": "हनुमान कैंप",
+      "approach": "audio/approach/hanuman_camp.ogg",
+      "arrival": "audio/arrival/hanuman_camp.ogg",
+      "name_clip": "audio/name/hanuman_camp.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "hanumanpura": {
+      "name": "Hanumanpura",
+      "hindi": "हनुमानपुरा",
+      "approach": "audio/approach/hanumanpura.ogg",
+      "arrival": "audio/arrival/hanumanpura.ogg",
+      "name_clip": "audio/name/hanumanpura.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "haridarshan_char_rasta": {
+      "name": "Haridarshan Char Rasta",
+      "hindi": "हरिदर्शन चार रास्ता",
+      "approach": "audio/approach/haridarshan_char_rasta.ogg",
+      "arrival": "audio/arrival/haridarshan_char_rasta.ogg",
+      "name_clip": "audio/name/haridarshan_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "himmatlal_park": {
+      "name": "Himmatlal Park",
+      "hindi": "हिम्मतलाल पार्क",
+      "approach": "audio/approach/himmatlal_park.ogg",
+      "arrival": "audio/arrival/himmatlal_park.ogg",
+      "name_clip": "audio/name/himmatlal_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "hirawadi": {
+      "name": "Hirawadi",
+      "hindi": "हीरावाड़ी",
+      "approach": "audio/approach/hirawadi.ogg",
+      "arrival": "audio/arrival/hirawadi.ogg",
+      "name_clip": "audio/name/hirawadi.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "isanpur": {
+      "name": "Isanpur",
+      "hindi": "ईसनपुर",
+      "approach": "audio/approach/isanpur.ogg",
+      "arrival": "audio/arrival/isanpur.ogg",
+      "name_clip": "audio/name/isanpur.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "iskcon_cross_road": {
+      "name": "ISKCON Cross Road",
+      "hindi": "इस्कॉन क्रॉस रोड",
+      "approach": "audio/approach/iskcon_cross_road.ogg",
+      "arrival": "audio/arrival/iskcon_cross_road.ogg",
+      "name_clip": "audio/name/iskcon_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "iskcon_mandir": {
+      "name": "ISKCON Mandir",
+      "hindi": "इस्कॉन मंदिर",
+      "approach": "audio/approach/iskcon_mandir.ogg",
+      "arrival": "audio/arrival/iskcon_mandir.ogg",
+      "name_clip": "audio/name/iskcon_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "isro": {
+      "name": "ISRO",
+      "hindi": "इसरो",
+      "approach": "audio/approach/isro.ogg",
+      "arrival": "audio/arrival/isro.ogg",
+      "name_clip": "audio/name/isro.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jaimangal": {
+      "name": "Jaimangal",
+      "hindi": "जयमंगल",
+      "approach": "audio/approach/jaimangal.ogg",
+      "arrival": "audio/arrival/jaimangal.ogg",
+      "name_clip": "audio/name/jaimangal.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jantanagar": {
+      "name": "Jantanagar",
+      "hindi": "जनतानगर",
+      "approach": "audio/approach/jantanagar.ogg",
+      "arrival": "audio/arrival/jantanagar.ogg",
+      "name_clip": "audio/name/jantanagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jashodanagar_char_rasta": {
+      "name": "Jashodanagar Char Rasta",
+      "hindi": "जशोदानगर चार रास्ता",
+      "approach": "audio/approach/jashodanagar_char_rasta.ogg",
+      "arrival": "audio/arrival/jashodanagar_char_rasta.ogg",
+      "name_clip": "audio/name/jashodanagar_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jawahar_chowk": {
+      "name": "Jawahar Chowk",
+      "hindi": "जवाहर चौक",
+      "approach": "audio/approach/jawahar_chowk.ogg",
+      "arrival": "audio/arrival/jawahar_chowk.ogg",
+      "name_clip": "audio/name/jawahar_chowk.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jayantilal_park": {
+      "name": "Jayantilal Park",
+      "hindi": "जयंतीलाल पार्क",
+      "approach": "audio/approach/jayantilal_park.ogg",
+      "arrival": "audio/arrival/jayantilal_park.ogg",
+      "name_clip": "audio/name/jayantilal_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jeening_press": {
+      "name": "Jeening Press",
+      "hindi": "जीनिंग प्रेस",
+      "approach": "audio/approach/jeening_press.ogg",
+      "arrival": "audio/arrival/jeening_press.ogg",
+      "name_clip": "audio/name/jeening_press.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jhansi_ki_rani": {
+      "name": "Jhansi Ki Rani",
+      "hindi": "झांसी की रानी",
+      "approach": "audio/approach/jhansi_ki_rani.ogg",
+      "arrival": "audio/arrival/jhansi_ki_rani.ogg",
+      "name_clip": "audio/name/jhansi_ki_rani.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jodhpur_char_rasta": {
+      "name": "Jodhpur Char Rasta",
+      "hindi": "जोधपुर चार रास्ता",
+      "approach": "audio/approach/jodhpur_char_rasta.ogg",
+      "arrival": "audio/arrival/jodhpur_char_rasta.ogg",
+      "name_clip": "audio/name/jodhpur_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "jogeshwari_society": {
+      "name": "Jogeshwari Society",
+      "hindi": "जोगेश्वरी सोसाइटी",
+      "approach": "audio/approach/jogeshwari_society.ogg",
+      "arrival": "audio/arrival/jogeshwari_society.ogg",
+      "name_clip": "audio/name/jogeshwari_society.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "juhapura_road": {
+      "name": "Juhapura Road",
+      "hindi": "जुहापुरा रोड",
+      "approach": "audio/approach/juhapura_road.ogg",
+      "arrival": "audio/arrival/juhapura_road.ogg",
+      "name_clip": "audio/name/juhapura_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "juna_vadaj": {
+      "name": "Juna Vadaj",
+      "hindi": "जूना वाडज",
+      "approach": "audio/approach/juna_vadaj.ogg",
+      "arrival": "audio/arrival/juna_vadaj.ogg",
+      "name_clip": "audio/name/juna_vadaj.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kalpataru_park": {
+      "name": "Kalpataru Park",
+      "hindi": "कल्पतरु पार्क",
+      "approach": "audio/approach/kalpataru_park.ogg",
+      "arrival": "audio/arrival/kalpataru_park.ogg",
+      "name_clip": "audio/name/kalpataru_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kalupur": {
+      "name": "Kalupur",
+      "hindi": "कालूपुर",
+      "approach": "audio/approach/kalupur.ogg",
+      "arrival": "audio/arrival/kalupur.ogg",
+      "name_clip": "audio/name/kalupur.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kalupur_ghee_bazar": {
+      "name": "Kalupur Ghee Bazar",
+      "hindi": "कालूपुर घी बाजार",
+      "approach": "audio/approach/kalupur_ghee_bazar.ogg",
+      "arrival": "audio/arrival/kalupur_ghee_bazar.ogg",
+      "name_clip": "audio/name/kalupur_ghee_bazar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kankariya_lake_shukla_dada_chowk": {
+      "name": "Kankariya Lake Shukla Dada Chowk",
+      "hindi": "कांकरिया लेक शुक्ला दादा चौक",
+      "approach": "audio/approach/kankariya_lake_shukla_dada_chowk.ogg",
+      "arrival": "audio/arrival/kankariya_lake_shukla_dada_chowk.ogg",
+      "name_clip": "audio/name/kankariya_lake_shukla_dada_chowk.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kankariya_telephone_exchange": {
+      "name": "Kankariya Telephone Exchange",
+      "hindi": "कांकरिया टेलीफोन एक्सचेंज",
+      "approach": "audio/approach/kankariya_telephone_exchange.ogg",
+      "arrival": "audio/arrival/kankariya_telephone_exchange.ogg",
+      "name_clip": "audio/name/kankariya_telephone_exchange.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "karnamukteshwar_mahadev": {
+      "name": "Karnamukteshwar Mahadev",
+      "hindi": "कर्णमुक्तेश्वर महादेव",
+      "approach": "audio/approach/karnamukteshwar_mahadev.ogg",
+      "arrival": "audio/arrival/karnamukteshwar_mahadev.ogg",
+      "name_clip": "audio/name/karnamukteshwar_mahadev.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "karnavati_club": {
+      "name": "Karnavati Club",
+      "hindi": "कर्णावती क्लब",
+      "approach": "audio/approach/karnavati_club.ogg",
+      "arrival": "audio/arrival/karnavati_club.ogg",
+      "name_clip": "audio/name/karnavati_club.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "kashiram_textiles": {
+      "name": "Kashiram Textiles",
+      "hindi": "काशीराम टेक्सटाइल्स",
+      "approach": "audio/approach/kashiram_textiles.ogg",
+      "arrival": "audio/arrival/kashiram_textiles.ogg",
+      "name_clip": "audio/name/kashiram_textiles.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "khodiyarnagar": {
+      "name": "Khodiyarnagar",
+      "hindi": "खोडियारनगर",
+      "approach": "audio/approach/khodiyarnagar.ogg",
+      "arrival": "audio/arrival/khodiyarnagar.ogg",
+      "name_clip": "audio/name/khodiyarnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "khurshid_park": {
+      "name": "Khurshid Park",
+      "hindi": "खुर्शीद पार्क",
+      "approach": "audio/approach/khurshid_park.ogg",
+      "arrival": "audio/arrival/khurshid_park.ogg",
+      "name_clip": "audio/name/khurshid_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "krishna_nagar": {
+      "name": "Krishna nagar",
+      "hindi": "कृष्णनगर",
+      "approach": "audio/approach/krishna_nagar.ogg",
+      "arrival": "audio/arrival/krishna_nagar.ogg",
+      "name_clip": "audio/name/krishna_nagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "l_colony": {
+      "name": "L Colony",
+      "hindi": "एल कॉलोनी",
+      "approach": "audio/approach/l_colony.ogg",
+      "arrival": "audio/arrival/l_colony.ogg",
+      "name_clip": "audio/name/l_colony.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "law_garden": {
+      "name": "Law Garden",
+      "hindi": "लॉ गार्डन",
+      "approach": "audio/approach/law_garden.ogg",
+      "arrival": "audio/arrival/law_garden.ogg",
+      "name_clip": "audio/name/law_garden.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ld_engg_college": {
+      "name": "LD Engg. College",
+      "hindi": "एल डी इंजीनियरिंग कॉलेज",
+      "approach": "audio/approach/ld_engg_college.ogg",
+      "arrival": "audio/arrival/ld_engg_college.ogg",
+      "name_clip": "audio/name/ld_engg_college.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "lilanagar": {
+      "name": "Lilanagar",
+      "hindi": "लीलानगर",
+      "approach": "audio/approach/lilanagar.ogg",
+      "arrival": "audio/arrival/lilanagar.ogg",
+      "name_clip": "audio/name/lilanagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "little_wings": {
+      "name": "Little Wings",
+      "hindi": "लिटिल विंग्स",
+      "approach": "audio/approach/little_wings.ogg",
+      "arrival": "audio/arrival/little_wings.ogg",
+      "name_clip": "audio/name/little_wings.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "lokamanya_tilak_bag": {
+      "name": "Lokamanya Tilak Bag",
+      "hindi": "लोकमान्य तिलक बाग",
+      "approach": "audio/approach/lokamanya_tilak_bag.ogg",
+      "arrival": "audio/arrival/lokamanya_tilak_bag.ogg",
+      "name_clip": "audio/name/lokamanya_tilak_bag.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "m_j_library": {
+      "name": "M J Library",
+      "hindi": "एम जे लाइब्रेरी",
+      "approach": "audio/approach/m_j_library.ogg",
+      "arrival": "audio/arrival/m_j_library.ogg",
+      "name_clip": "audio/name/m_j_library.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "makarba_road": {
+      "name": "Makarba Road",
+      "hindi": "मकरबा रोड",
+      "approach": "audio/approach/makarba_road.ogg",
+      "arrival": "audio/arrival/makarba_road.ogg",
+      "name_clip": "audio/name/makarba_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "maktampura_ward_office": {
+      "name": "Maktampura Ward Office",
+      "hindi": "मक्तमपुरा वार्ड ऑफिस",
+      "approach": "audio/approach/maktampura_ward_office.ogg",
+      "arrival": "audio/arrival/maktampura_ward_office.ogg",
+      "name_clip": "audio/name/maktampura_ward_office.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "manekbaug": {
+      "name": "Manekbaug",
+      "hindi": "माणेकबाग",
+      "approach": "audio/approach/manekbaug.ogg",
+      "arrival": "audio/arrival/manekbaug.ogg",
+      "name_clip": "audio/name/manekbaug.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "mangal_park": {
+      "name": "Mangal Park",
+      "hindi": "मंगल पार्क",
+      "approach": "audio/approach/mangal_park.ogg",
+      "arrival": "audio/arrival/mangal_park.ogg",
+      "name_clip": "audio/name/mangal_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "maninagar": {
+      "name": "Maninagar",
+      "hindi": "मणिनगर",
+      "approach": "audio/approach/maninagar.ogg",
+      "arrival": "audio/arrival/maninagar.ogg",
+      "name_clip": "audio/name/maninagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "maninagar_char_rasta": {
+      "name": "Maninagar Char Rasta",
+      "hindi": "मणिनगर चार रास्ता",
+      "approach": "audio/approach/maninagar_char_rasta.ogg",
+      "arrival": "audio/arrival/maninagar_char_rasta.ogg",
+      "name_clip": "audio/name/maninagar_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "memco_cross_road": {
+      "name": "Memco Cross Road",
+      "hindi": "मेमको क्रॉस रोड",
+      "approach": "audio/approach/memco_cross_road.ogg",
+      "arrival": "audio/arrival/memco_cross_road.ogg",
+      "name_clip": "audio/name/memco_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "memnagar": {
+      "name": "Memnagar",
+      "hindi": "मेमनगर",
+      "approach": "audio/approach/memnagar.ogg",
+      "arrival": "audio/arrival/memnagar.ogg",
+      "name_clip": "audio/name/memnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "mira_cinema_char_rasta": {
+      "name": "Mira Cinema Char Rasta",
+      "hindi": "मीरा सिनेमा चार रास्ता",
+      "approach": "audio/approach/mira_cinema_char_rasta.ogg",
+      "arrival": "audio/arrival/mira_cinema_char_rasta.ogg",
+      "name_clip": "audio/name/mira_cinema_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "morlidhar_society": {
+      "name": "Morlidhar Society",
+      "hindi": "मुरलीधर सोसाइटी",
+      "approach": "audio/approach/morlidhar_society.ogg",
+      "arrival": "audio/arrival/morlidhar_society.ogg",
+      "name_clip": "audio/name/morlidhar_society.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "motera_cross_road": {
+      "name": "Motera Cross Road",
+      "hindi": "मोटेरा क्रॉस रोड",
+      "approach": "audio/approach/motera_cross_road.ogg",
+      "arrival": "audio/arrival/motera_cross_road.ogg",
+      "name_clip": "audio/name/motera_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "mukesh_industries": {
+      "name": "Mukesh Industries",
+      "hindi": "मुकेश इंडस्ट्रीज",
+      "approach": "audio/approach/mukesh_industries.ogg",
+      "arrival": "audio/arrival/mukesh_industries.ogg",
+      "name_clip": "audio/name/mukesh_industries.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "muktidham_naroda": {
+      "name": "Muktidham Naroda",
+      "hindi": "मुक्तिधाम नरोडा",
+      "approach": "audio/approach/muktidham_naroda.ogg",
+      "arrival": "audio/arrival/muktidham_naroda.ogg",
+      "name_clip": "audio/name/muktidham_naroda.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "municipal_corporation_office": {
+      "name": "Municipal Corporation Office",
+      "hindi": "म्युनिसिपल कॉर्पोरेशन ऑफिस",
+      "approach": "audio/approach/municipal_corporation_office.ogg",
+      "arrival": "audio/arrival/municipal_corporation_office.ogg",
+      "name_clip": "audio/name/municipal_corporation_office.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "municipal_north_zone_office": {
+      "name": "Municipal North Zone Office",
+      "hindi": "म्युनिसिपल नॉर्थ जोन ऑफिस",
+      "approach": "audio/approach/municipal_north_zone_office.ogg",
+      "arrival": "audio/arrival/municipal_north_zone_office.ogg",
+      "name_clip": "audio/name/municipal_north_zone_office.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "n_r_patel_park": {
+      "name": "N R Patel Park",
+      "hindi": "एन आर पटेल पार्क",
+      "approach": "audio/approach/n_r_patel_park.ogg",
+      "arrival": "audio/arrival/n_r_patel_park.ogg",
+      "name_clip": "audio/name/n_r_patel_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "naranghat": {
+      "name": "Naranghat",
+      "hindi": "नारायणघाट",
+      "approach": "audio/approach/naranghat.ogg",
+      "arrival": "audio/arrival/naranghat.ogg",
+      "name_clip": "audio/name/naranghat.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "narayana_hospital": {
+      "name": "Narayana Hospital",
+      "hindi": "नारायणा हॉस्पिटल",
+      "approach": "audio/approach/narayana_hospital.ogg",
+      "arrival": "audio/arrival/narayana_hospital.ogg",
+      "name_clip": "audio/name/narayana_hospital.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "naroda_bazaar": {
+      "name": "Naroda Bazaar",
+      "hindi": "नरोडा बाजार",
+      "approach": "audio/approach/naroda_bazaar.ogg",
+      "arrival": "audio/arrival/naroda_bazaar.ogg",
+      "name_clip": "audio/name/naroda_bazaar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "naroda_fruit_market": {
+      "name": "Naroda Fruit Market",
+      "hindi": "नरोडा फ्रूट मार्केट",
+      "approach": "audio/approach/naroda_fruit_market.ogg",
+      "arrival": "audio/arrival/naroda_fruit_market.ogg",
+      "name_clip": "audio/name/naroda_fruit_market.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "naroda_gam": {
+      "name": "Naroda Gam",
+      "hindi": "नरोडा गाम",
+      "approach": "audio/approach/naroda_gam.ogg",
+      "arrival": "audio/arrival/naroda_gam.ogg",
+      "name_clip": "audio/name/naroda_gam.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "naroda_s_t_workshop": {
+      "name": "Naroda S. T. Workshop",
+      "hindi": "नरोडा एस टी वर्कशॉप",
+      "approach": "audio/approach/naroda_s_t_workshop.ogg",
+      "arrival": "audio/arrival/naroda_s_t_workshop.ogg",
+      "name_clip": "audio/name/naroda_s_t_workshop.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "narol": {
+      "name": "Narol",
+      "hindi": "नारोल",
+      "approach": "audio/approach/narol.ogg",
+      "arrival": "audio/arrival/narol.ogg",
+      "name_clip": "audio/name/narol.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "nehrunagar": {
+      "name": "Nehrunagar",
+      "hindi": "नेहरूनगर",
+      "approach": "audio/approach/nehrunagar.ogg",
+      "arrival": "audio/arrival/nehrunagar.ogg",
+      "name_clip": "audio/name/nehrunagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "odhav_fire_station": {
+      "name": "Odhav Fire Station",
+      "hindi": "ओढव फायर स्टेशन",
+      "approach": "audio/approach/odhav_fire_station.ogg",
+      "arrival": "audio/arrival/odhav_fire_station.ogg",
+      "name_clip": "audio/name/odhav_fire_station.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "odhav_talav": {
+      "name": "Odhav Talav",
+      "hindi": "ओढव तालाब",
+      "approach": "audio/approach/odhav_talav.ogg",
+      "arrival": "audio/arrival/odhav_talav.ogg",
+      "name_clip": "audio/name/odhav_talav.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ongc_avani_bhavan": {
+      "name": "ONGC Avani Bhavan",
+      "hindi": "ओ एन जी सी अवनी भवन",
+      "approach": "audio/approach/ongc_avani_bhavan.ogg",
+      "arrival": "audio/arrival/ongc_avani_bhavan.ogg",
+      "name_clip": "audio/name/ongc_avani_bhavan.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "panjrapole_char_rasta": {
+      "name": "Panjrapole Char Rasta",
+      "hindi": "पांजरापोल चार रास्ता",
+      "approach": "audio/approach/panjrapole_char_rasta.ogg",
+      "arrival": "audio/arrival/panjrapole_char_rasta.ogg",
+      "name_clip": "audio/name/panjrapole_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "parasnagar": {
+      "name": "Parasnagar",
+      "hindi": "पारसनगर",
+      "approach": "audio/approach/parasnagar.ogg",
+      "arrival": "audio/arrival/parasnagar.ogg",
+      "name_clip": "audio/name/parasnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "parshwanath_jain_mandir": {
+      "name": "Parshwanath Jain Mandir",
+      "hindi": "पार्श्वनाथ जैन मंदिर",
+      "approach": "audio/approach/parshwanath_jain_mandir.ogg",
+      "arrival": "audio/arrival/parshwanath_jain_mandir.ogg",
+      "name_clip": "audio/name/parshwanath_jain_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "patel_mills": {
+      "name": "Patel Mills",
+      "hindi": "पटेल मिल्स",
+      "approach": "audio/approach/patel_mills.ogg",
+      "arrival": "audio/arrival/patel_mills.ogg",
+      "name_clip": "audio/name/patel_mills.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "prabha_hanuman": {
+      "name": "Prabha Hanuman",
+      "hindi": "प्रभा हनुमान",
+      "approach": "audio/approach/prabha_hanuman.ogg",
+      "arrival": "audio/arrival/prabha_hanuman.ogg",
+      "name_clip": "audio/name/prabha_hanuman.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "pragatinagar": {
+      "name": "Pragatinagar",
+      "hindi": "प्रगतिनगर",
+      "approach": "audio/approach/pragatinagar.ogg",
+      "arrival": "audio/arrival/pragatinagar.ogg",
+      "name_clip": "audio/name/pragatinagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "prahalad_nagar_cross_road": {
+      "name": "Prahalad Nagar Cross Road",
+      "hindi": "प्रहलादनगर क्रॉस रोड",
+      "approach": "audio/approach/prahalad_nagar_cross_road.ogg",
+      "arrival": "audio/arrival/prahalad_nagar_cross_road.ogg",
+      "name_clip": "audio/name/prahalad_nagar_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "pravinnagar": {
+      "name": "Pravinnagar",
+      "hindi": "प्रवीणनगर",
+      "approach": "audio/approach/pravinnagar.ogg",
+      "arrival": "audio/arrival/pravinnagar.ogg",
+      "name_clip": "audio/name/pravinnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "prem_darwaja": {
+      "name": "Prem Darwaja",
+      "hindi": "प्रेम दरवाजा",
+      "approach": "audio/approach/prem_darwaja.ogg",
+      "arrival": "audio/arrival/prem_darwaja.ogg",
+      "name_clip": "audio/name/prem_darwaja.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "purvdeep_society": {
+      "name": "Purvdeep Society",
+      "hindi": "पूर्वदीप सोसाइटी",
+      "approach": "audio/approach/purvdeep_society.ogg",
+      "arrival": "audio/arrival/purvdeep_society.ogg",
+      "name_clip": "audio/name/purvdeep_society.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "r_t_o_circle": {
+      "name": "R.T.O Circle",
+      "hindi": "आर टी ओ सर्कल",
+      "approach": "audio/approach/r_t_o_circle.ogg",
+      "arrival": "audio/arrival/r_t_o_circle.ogg",
+      "name_clip": "audio/name/r_t_o_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "r_t_o_extension": {
+      "name": "R.T.O Extension",
+      "hindi": "आर टी ओ एक्सटेंशन",
+      "approach": "audio/approach/r_t_o_extension.ogg",
+      "arrival": "audio/arrival/r_t_o_extension.ogg",
+      "name_clip": "audio/name/r_t_o_extension.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rabari_colony": {
+      "name": "Rabari Colony",
+      "hindi": "रबारी कॉलोनी",
+      "approach": "audio/approach/rabari_colony.ogg",
+      "arrival": "audio/arrival/rabari_colony.ogg",
+      "name_clip": "audio/name/rabari_colony.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "raikhad_char_rasta": {
+      "name": "Raikhad Char Rasta",
+      "hindi": "रायखड़ चार रास्ता",
+      "approach": "audio/approach/raikhad_char_rasta.ogg",
+      "arrival": "audio/arrival/raikhad_char_rasta.ogg",
+      "name_clip": "audio/name/raikhad_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "raipur_darwaja": {
+      "name": "Raipur Darwaja",
+      "hindi": "रायपुर दरवाजा",
+      "approach": "audio/approach/raipur_darwaja.ogg",
+      "arrival": "audio/arrival/raipur_darwaja.ogg",
+      "name_clip": "audio/name/raipur_darwaja.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rakhiyal_char_rasta": {
+      "name": "Rakhiyal Char Rasta",
+      "hindi": "रखियाल चार रास्ता",
+      "approach": "audio/approach/rakhiyal_char_rasta.ogg",
+      "arrival": "audio/arrival/rakhiyal_char_rasta.ogg",
+      "name_clip": "audio/name/rakhiyal_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ram_rajya_nagar": {
+      "name": "Ram Rajya Nagar",
+      "hindi": "राम राज्य नगर",
+      "approach": "audio/approach/ram_rajya_nagar.ogg",
+      "arrival": "audio/arrival/ram_rajya_nagar.ogg",
+      "name_clip": "audio/name/ram_rajya_nagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ramapir_no_tekaro": {
+      "name": "Ramapir No Tekaro",
+      "hindi": "रामापीर नो टेकरो",
+      "approach": "audio/approach/ramapir_no_tekaro.ogg",
+      "arrival": "audio/arrival/ramapir_no_tekaro.ogg",
+      "name_clip": "audio/name/ramapir_no_tekaro.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rambaug": {
+      "name": "Rambaug",
+      "hindi": "रामबाग",
+      "approach": "audio/approach/rambaug.ogg",
+      "arrival": "audio/arrival/rambaug.ogg",
+      "name_clip": "audio/name/rambaug.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ramdevnagar": {
+      "name": "Ramdevnagar",
+      "hindi": "रामदेवनगर",
+      "approach": "audio/approach/ramdevnagar.ogg",
+      "arrival": "audio/arrival/ramdevnagar.ogg",
+      "name_clip": "audio/name/ramdevnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rameshwar_park": {
+      "name": "Rameshwar Park",
+      "hindi": "रामेश्वर पार्क",
+      "approach": "audio/approach/rameshwar_park.ogg",
+      "arrival": "audio/arrival/rameshwar_park.ogg",
+      "name_clip": "audio/name/rameshwar_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "ranip_cross_road": {
+      "name": "Ranip Cross Road",
+      "hindi": "राणिप क्रॉस रोड",
+      "approach": "audio/approach/ranip_cross_road.ogg",
+      "arrival": "audio/arrival/ranip_cross_road.ogg",
+      "name_clip": "audio/name/ranip_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rathi_apartment": {
+      "name": "Rathi Apartment",
+      "hindi": "राठी अपार्टमेंट",
+      "approach": "audio/approach/rathi_apartment.ogg",
+      "arrival": "audio/arrival/rathi_apartment.ogg",
+      "name_clip": "audio/name/rathi_apartment.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "rk_royal": {
+      "name": "RK Royal",
+      "hindi": "आर के रॉयल",
+      "approach": "audio/approach/rk_royal.ogg",
+      "arrival": "audio/arrival/rk_royal.ogg",
+      "name_clip": "audio/name/rk_royal.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sabarmati_municipal_swimming_pool": {
+      "name": "Sabarmati Municipal Swimming pool",
+      "hindi": "साबरमती म्युनिसिपल स्विमिंग पूल",
+      "approach": "audio/approach/sabarmati_municipal_swimming_pool.ogg",
+      "arrival": "audio/arrival/sabarmati_municipal_swimming_pool.ogg",
+      "name_clip": "audio/name/sabarmati_municipal_swimming_pool.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sabarmati_police_station": {
+      "name": "Sabarmati Police Station",
+      "hindi": "साबरमती पुलिस स्टेशन",
+      "approach": "audio/approach/sabarmati_police_station.ogg",
+      "arrival": "audio/arrival/sabarmati_police_station.ogg",
+      "name_clip": "audio/name/sabarmati_police_station.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sabarmati_power_house": {
+      "name": "Sabarmati Power House",
+      "hindi": "साबरमती पावर हाउस",
+      "approach": "audio/approach/sabarmati_power_house.ogg",
+      "arrival": "audio/arrival/sabarmati_power_house.ogg",
+      "name_clip": "audio/name/sabarmati_power_house.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "saijpur_towers": {
+      "name": "Saijpur Towers",
+      "hindi": "सैजपुर टावर्स",
+      "approach": "audio/approach/saijpur_towers.ogg",
+      "arrival": "audio/arrival/saijpur_towers.ogg",
+      "name_clip": "audio/name/saijpur_towers.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "samarpan_bungalows": {
+      "name": "Samarpan Bungalows",
+      "hindi": "समर्पण बंगलो",
+      "approach": "audio/approach/samarpan_bungalows.ogg",
+      "arrival": "audio/arrival/samarpan_bungalows.ogg",
+      "name_clip": "audio/name/samarpan_bungalows.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sanand_circle": {
+      "name": "Sanand Circle",
+      "hindi": "साणंद सर्कल",
+      "approach": "audio/approach/sanand_circle.ogg",
+      "arrival": "audio/arrival/sanand_circle.ogg",
+      "name_clip": "audio/name/sanand_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sarangpur_darwaja": {
+      "name": "Sarangpur Darwaja",
+      "hindi": "सारंगपुर दरवाजा",
+      "approach": "audio/approach/sarangpur_darwaja.ogg",
+      "arrival": "audio/arrival/sarangpur_darwaja.ogg",
+      "name_clip": "audio/name/sarangpur_darwaja.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sarkari_litho_press": {
+      "name": "Sarkari Litho Press",
+      "hindi": "सरकारी लिथो प्रेस",
+      "approach": "audio/approach/sarkari_litho_press.ogg",
+      "arrival": "audio/arrival/sarkari_litho_press.ogg",
+      "name_clip": "audio/name/sarkari_litho_press.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sarkari_litho_press_cabin": {
+      "name": "Sarkari Litho Press Cabin",
+      "hindi": "सरकारी लिथो प्रेस केबिन",
+      "approach": "audio/approach/sarkari_litho_press_cabin.ogg",
+      "arrival": "audio/arrival/sarkari_litho_press_cabin.ogg",
+      "name_clip": "audio/name/sarkari_litho_press_cabin.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sarkhej_circle": {
+      "name": "Sarkhej Circle",
+      "hindi": "सरखेज सर्कल",
+      "approach": "audio/approach/sarkhej_circle.ogg",
+      "arrival": "audio/arrival/sarkhej_circle.ogg",
+      "name_clip": "audio/name/sarkhej_circle.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sarthi_bungalows": {
+      "name": "Sarthi Bungalows",
+      "hindi": "सारथी बंगलो",
+      "approach": "audio/approach/sarthi_bungalows.ogg",
+      "arrival": "audio/arrival/sarthi_bungalows.ogg",
+      "name_clip": "audio/name/sarthi_bungalows.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sattadhar_char_rasta": {
+      "name": "Sattadhar Char Rasta",
+      "hindi": "सत्ताधार चार रास्ता",
+      "approach": "audio/approach/sattadhar_char_rasta.ogg",
+      "arrival": "audio/arrival/sattadhar_char_rasta.ogg",
+      "name_clip": "audio/name/sattadhar_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "science_city": {
+      "name": "Science City",
+      "hindi": "साइंस सिटी",
+      "approach": "audio/approach/science_city.ogg",
+      "arrival": "audio/arrival/science_city.ogg",
+      "name_clip": "audio/name/science_city.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "science_city_approach": {
+      "name": "Science City Approach",
+      "hindi": "साइंस सिटी एप्रोच",
+      "approach": "audio/approach/science_city_approach.ogg",
+      "arrival": "audio/arrival/science_city_approach.ogg",
+      "name_clip": "audio/name/science_city_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "shastrinagar": {
+      "name": "Shastrinagar",
+      "hindi": "शास्त्रीनगर",
+      "approach": "audio/approach/shastrinagar.ogg",
+      "arrival": "audio/arrival/shastrinagar.ogg",
+      "name_clip": "audio/name/shastrinagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "shiv_shaktinagar": {
+      "name": "Shiv Shaktinagar",
+      "hindi": "शिव शक्तिनगर",
+      "approach": "audio/approach/shiv_shaktinagar.ogg",
+      "arrival": "audio/arrival/shiv_shaktinagar.ogg",
+      "name_clip": "audio/name/shiv_shaktinagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "shivranjani": {
+      "name": "Shivranjani",
+      "hindi": "शिवरंजनी",
+      "approach": "audio/approach/shivranjani.ogg",
+      "arrival": "audio/arrival/shivranjani.ogg",
+      "name_clip": "audio/name/shivranjani.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "shree_valinath_chowk": {
+      "name": "Shree Valinath Chowk",
+      "hindi": "श्री वालीनाथ चौक",
+      "approach": "audio/approach/shree_valinath_chowk.ogg",
+      "arrival": "audio/arrival/shree_valinath_chowk.ogg",
+      "name_clip": "audio/name/shree_valinath_chowk.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "shukan_mall": {
+      "name": "Shukan Mall",
+      "hindi": "शुकन मॉल",
+      "approach": "audio/approach/shukan_mall.ogg",
+      "arrival": "audio/arrival/shukan_mall.ogg",
+      "name_clip": "audio/name/shukan_mall.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sobo_center": {
+      "name": "SOBO Center",
+      "hindi": "सोबो सेंटर",
+      "approach": "audio/approach/sobo_center.ogg",
+      "arrival": "audio/arrival/sobo_center.ogg",
+      "name_clip": "audio/name/sobo_center.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sola_bhagwat": {
+      "name": "Sola Bhagwat",
+      "hindi": "सोला भागवत",
+      "approach": "audio/approach/sola_bhagwat.ogg",
+      "arrival": "audio/arrival/sola_bhagwat.ogg",
+      "name_clip": "audio/name/sola_bhagwat.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sola_bridge": {
+      "name": "Sola Bridge",
+      "hindi": "सोला ब्रिज",
+      "approach": "audio/approach/sola_bridge.ogg",
+      "arrival": "audio/arrival/sola_bridge.ogg",
+      "name_clip": "audio/name/sola_bridge.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sola_cross_road": {
+      "name": "Sola Cross Road",
+      "hindi": "सोला क्रॉस रोड",
+      "approach": "audio/approach/sola_cross_road.ogg",
+      "arrival": "audio/arrival/sola_cross_road.ogg",
+      "name_clip": "audio/name/sola_cross_road.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "soma_textiles": {
+      "name": "Soma Textiles",
+      "hindi": "सोमा टेक्सटाइल्स",
+      "approach": "audio/approach/soma_textiles.ogg",
+      "arrival": "audio/arrival/soma_textiles.ogg",
+      "name_clip": "audio/name/soma_textiles.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "soni_ni_chali": {
+      "name": "Soni ni Chali",
+      "hindi": "सोनी की चाली",
+      "approach": "audio/approach/soni_ni_chali.ogg",
+      "arrival": "audio/arrival/soni_ni_chali.ogg",
+      "name_clip": "audio/name/soni_ni_chali.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "south_bopal_brt_terminus": {
+      "name": "South Bopal BRT Terminus",
+      "hindi": "साउथ बोपल बी आर टी टर्मिनस",
+      "approach": "audio/approach/south_bopal_brt_terminus.ogg",
+      "arrival": "audio/arrival/south_bopal_brt_terminus.ogg",
+      "name_clip": "audio/name/south_bopal_brt_terminus.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sp_ring_road_approach": {
+      "name": "SP Ring Road Approach",
+      "hindi": "एस पी रिंग रोड एप्रोच",
+      "approach": "audio/approach/sp_ring_road_approach.ogg",
+      "arrival": "audio/arrival/sp_ring_road_approach.ogg",
+      "name_clip": "audio/name/sp_ring_road_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "star_bazaar": {
+      "name": "Star Bazaar",
+      "hindi": "स्टार बाजार",
+      "approach": "audio/approach/star_bazaar.ogg",
+      "arrival": "audio/arrival/star_bazaar.ogg",
+      "name_clip": "audio/name/star_bazaar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sterling_city": {
+      "name": "Sterling City",
+      "hindi": "स्टर्लिंग सिटी",
+      "approach": "audio/approach/sterling_city.ogg",
+      "arrival": "audio/arrival/sterling_city.ogg",
+      "name_clip": "audio/name/sterling_city.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sthapatya_eligance": {
+      "name": "Sthapatya Eligance",
+      "hindi": "स्थापत्य एलिगेंस",
+      "approach": "audio/approach/sthapatya_eligance.ogg",
+      "arrival": "audio/arrival/sthapatya_eligance.ogg",
+      "name_clip": "audio/name/sthapatya_eligance.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "sukhasan_char_rasta": {
+      "name": "Sukhasan Char Rasta",
+      "hindi": "सुखासन चार रास्ता",
+      "approach": "audio/approach/sukhasan_char_rasta.ogg",
+      "arrival": "audio/arrival/sukhasan_char_rasta.ogg",
+      "name_clip": "audio/name/sukhasan_char_rasta.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "swagat_bungalow": {
+      "name": "Swagat Bungalow",
+      "hindi": "स्वागत बंगलो",
+      "approach": "audio/approach/swagat_bungalow.ogg",
+      "arrival": "audio/arrival/swagat_bungalow.ogg",
+      "name_clip": "audio/name/swagat_bungalow.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "swagat_city": {
+      "name": "Swagat City",
+      "hindi": "स्वागत सिटी",
+      "approach": "audio/approach/swagat_city.ogg",
+      "arrival": "audio/arrival/swagat_city.ogg",
+      "name_clip": "audio/name/swagat_city.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "swaminarayan_college": {
+      "name": "Swaminarayan College",
+      "hindi": "स्वामीनारायण कॉलेज",
+      "approach": "audio/approach/swaminarayan_college.ogg",
+      "arrival": "audio/arrival/swaminarayan_college.ogg",
+      "name_clip": "audio/name/swaminarayan_college.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "swaminarayan_mandir": {
+      "name": "Swaminarayan Mandir",
+      "hindi": "स्वामीनारायण मंदिर",
+      "approach": "audio/approach/swaminarayan_mandir.ogg",
+      "arrival": "audio/arrival/swaminarayan_mandir.ogg",
+      "name_clip": "audio/name/swaminarayan_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "swaminarayan_park": {
+      "name": "Swaminarayan Park",
+      "hindi": "स्वामीनारायण पार्क",
+      "approach": "audio/approach/swaminarayan_park.ogg",
+      "arrival": "audio/arrival/swaminarayan_park.ogg",
+      "name_clip": "audio/name/swaminarayan_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "thakkar_nagar_approach": {
+      "name": "Thakkar Nagar Approach",
+      "hindi": "ठक्करनगर एप्रोच",
+      "approach": "audio/approach/thakkar_nagar_approach.ogg",
+      "arrival": "audio/arrival/thakkar_nagar_approach.ogg",
+      "name_clip": "audio/name/thakkar_nagar_approach.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "trimandir": {
+      "name": "Trimandir",
+      "hindi": "त्रिमंदिर",
+      "approach": "audio/approach/trimandir.ogg",
+      "arrival": "audio/arrival/trimandir.ogg",
+      "name_clip": "audio/name/trimandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "university": {
+      "name": "University",
+      "hindi": "यूनिवर्सिटी",
+      "approach": "audio/approach/university.ogg",
+      "arrival": "audio/arrival/university.ogg",
+      "name_clip": "audio/name/university.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vaikunth_dham_mandir": {
+      "name": "Vaikunth Dham Mandir",
+      "hindi": "वैकुंठ धाम मंदिर",
+      "approach": "audio/approach/vaikunth_dham_mandir.ogg",
+      "arrival": "audio/arrival/vaikunth_dham_mandir.ogg",
+      "name_clip": "audio/name/vaikunth_dham_mandir.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vallabh_nagar": {
+      "name": "Vallabh Nagar",
+      "hindi": "वल्लभ नगर",
+      "approach": "audio/approach/vallabh_nagar.ogg",
+      "arrival": "audio/arrival/vallabh_nagar.ogg",
+      "name_clip": "audio/name/vallabh_nagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vasna": {
+      "name": "Vasna",
+      "hindi": "वासना",
+      "approach": "audio/approach/vasna.ogg",
+      "arrival": "audio/arrival/vasna.ogg",
+      "name_clip": "audio/name/vasna.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vasundhara_society": {
+      "name": "Vasundhara Society",
+      "hindi": "वसुंधरा सोसाइटी",
+      "approach": "audio/approach/vasundhara_society.ogg",
+      "arrival": "audio/arrival/vasundhara_society.ogg",
+      "name_clip": "audio/name/vasundhara_society.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vijay_park": {
+      "name": "Vijay Park",
+      "hindi": "विजय पार्क",
+      "approach": "audio/approach/vijay_park.ogg",
+      "arrival": "audio/arrival/vijay_park.ogg",
+      "name_clip": "audio/name/vijay_park.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "viratnagar": {
+      "name": "Viratnagar",
+      "hindi": "विराटनगर",
+      "approach": "audio/approach/viratnagar.ogg",
+      "arrival": "audio/arrival/viratnagar.ogg",
+      "name_clip": "audio/name/viratnagar.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "visat_gandhinagar_junction": {
+      "name": "Visat -Gandhinagar Junction",
+      "hindi": "विसत गांधीनगर जंक्शन",
+      "approach": "audio/approach/visat_gandhinagar_junction.ogg",
+      "arrival": "audio/arrival/visat_gandhinagar_junction.ogg",
+      "name_clip": "audio/name/visat_gandhinagar_junction.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    },
+    "vishvakarma_engineering_college": {
+      "name": "Vishvakarma Engineering College",
+      "hindi": "विश्वकर्मा इंजीनियरिंग कॉलेज",
+      "approach": "audio/approach/vishvakarma_engineering_college.ogg",
+      "arrival": "audio/arrival/vishvakarma_engineering_college.ogg",
+      "name_clip": "audio/name/vishvakarma_engineering_college.ogg",
+      "durations_s": {
+        "approach": 0.31,
+        "arrival": 0.33,
+        "name": 0.12
+      }
+    }
+  }
+}

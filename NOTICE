@@ -1,0 +1,21 @@
+BRTS Announce — Third-Party Data & Attribution Notice
+
+1. Transit Data (Agency: brt — Ahmedabad Janmarg BRTS)
+   Source: https://github.com/notnamansinha/ahmedabad-transit-gtfs-pipeline
+   License: MIT License — Copyright (c) 2026 Naman Sinha
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. OpenStreetMap Attribution
+   Coordinates and geometries in the upstream dataset include data derived from
+   OpenStreetMap (OSM), made available under the Open Database License (ODbL).
+   © OpenStreetMap contributors.
+   https://www.openstreetmap.org/copyright

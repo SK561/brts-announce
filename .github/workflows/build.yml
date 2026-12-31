@@ -1,0 +1,115 @@
+name: Build BRTS Announce APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and gTTS
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -m pip install --upgrade pip
+          python3 -m pip install gTTS
+
+      - name: Generate Google Translate Hindi Opus 24 kbps mono clips
+        run: |
+          python3 tools/generate_audio_clips.py \
+            --engine gtts \
+            --gtts-tld co.in \
+            --gtts-delay 0.15
+
+      - name: Verify generated Hindi Opus clips
+        run: |
+          python3 - << 'EOF'
+          import json
+          from pathlib import Path
+          audio = Path("app/src/main/assets/audio")
+          m = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
+          assert m["placeholder"] is False, "Expected real Google Translate voice, got placeholder"
+          assert m["engine"] == "gtts"
+          assert m["codec"] == "opus"
+          assert m["channels"] == 1
+          assert m["bitrate_bps"] == 24000
+          assert m["station_count"] == 195, m["station_count"]
+          for sub in ("approach", "arrival", "name"):
+              cnt = len(list((audio / sub).glob("*.ogg")))
+              assert cnt == 195, f"{sub}: expected 195, got {cnt}"
+          for c in ("abhi", "agla", "pause"):
+              p = audio / "common" / f"{c}.ogg"
+              assert p.is_file() and p.stat().st_size > 0, f"Missing {p}"
+          print(f"Verified {m['station_count']} stations ({m['total_bytes'] / (1024*1024):.2f} MB), voice={m['voice']}")
+          EOF
+          ffprobe -v error -show_entries stream=codec_name,channels,sample_rate -show_entries format=duration,size -of default=noprint_wrappers=1 app/src/main/assets/audio/approach/maninagar.ogg
+          ffprobe -v error -show_entries stream=codec_name,channels,sample_rate -show_entries format=duration,size -of default=noprint_wrappers=1 app/src/main/assets/audio/arrival/maninagar.ogg
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses and install platform 35
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Run unit tests and assembleDebug
+        run: gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: |
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/audio/approach/" | wc -l
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/routes/" | wc -l
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brts-announce-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 90
+
+      - name: Upload generated Hindi audio bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: brts-announce-hindi-audio
+          path: app/src/main/assets/audio/
+          retention-days: 90
+
+      - name: Publish debug APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-debug
+          name: BRTS Announce v1.0.0 (Google Translate Hindi Voice)
+          body: |
+            Automated build of **BRTS Announce (Ahmedabad)** with all **584 BRT stops**, **109 route JSON files**, and bundled **Google Translate Indian Hindi (`gTTS`, `hi`, `co.in`) Ogg Opus 24 kbps mono** voice clips (no device TTS).
+
+            Install `app-debug.apk` on Android 8.0+ (API 26–35).
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: "true"

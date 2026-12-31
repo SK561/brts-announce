@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BRTSAnnounce" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">@color/brts_bg</item>
+        <item name="colorSurface">@color/brts_surface</item>
+        <item name="colorPrimary">@color/brts_blue</item>
+        <item name="colorOnPrimary">@color/brts_text_primary</item>
+        <item name="android:statusBarColor">@color/brts_bg</item>
+        <item name="android:navigationBarColor">@color/brts_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

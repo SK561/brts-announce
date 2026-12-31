@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brts_bg">#0B1220</color>
+    <color name="brts_surface">#141E30</color>
+    <color name="brts_surface_border">#25344E</color>
+    <color name="brts_text_primary">#F8FAFC</color>
+    <color name="brts_text_secondary">#CBD5E1</color>
+    <color name="brts_text_muted">#94A3B8</color>
+    <color name="brts_blue">#0284C7</color>
+    <color name="brts_blue_pressed">#0369A1</color>
+    <color name="brts_green">#059669</color>
+    <color name="brts_green_pressed">#047857</color>
+    <color name="brts_red">#DC2626</color>
+    <color name="brts_red_pressed">#B91C1C</color>
+    <color name="brts_amber">#F59E0B</color>
+    <color name="brts_amber_bg">#33240B</color>
+</resources>
