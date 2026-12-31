@@ -115,10 +115,10 @@ jobs:
       - name: Publish debug APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1-debug
-          name: BRTS Announce v1.0.1 (Janmarg Style · Google Translate Hindi Voice)
+          tag_name: v1.0.2-debug
+          name: BRTS Announce v1.0.2 (Audio Focus Fix · Google Translate Hindi Voice)
           body: |
-            Automated build of **BRTS Announce (Ahmedabad)** with all **584 BRT stops**, **109 route JSON files**, and bundled **Google Translate Indian Hindi (`gTTS`, `hi`, `co.in`) Ogg Opus 24 kbps mono** voice clips (no device TTS).
+            Fixed `IllegalArgumentException: Automatic handling of audio focus is only available for USAGE_MEDIA and USAGE_GAME` in `ClipAnnouncementPlayer`. Now uses `AudioManager` transient ducking focus with `USAGE_ASSISTANCE_NAVIGATION_GUIDANCE` + `CONTENT_TYPE_SPEECH`.
 
             Announcements:
             - At stop: **"Janmarg station, X"** (`जनमार्ग स्टेशन, X`)

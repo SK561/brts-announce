@@ -1,6 +1,9 @@
 package `in`.ahmedabad.brtsannounce.audio
 
 import android.content.Context
+import android.media.AudioAttributes as PlatformAudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -20,18 +23,49 @@ import java.util.concurrent.ConcurrentLinkedQueue
 /**
  * Plays pre-recorded Hindi Ogg Opus (24 kbps, mono) clips bundled in APK assets/.
  *
- * Uses zero device text-to-speech. Multi-part phrases ("Abhi Y, agla Z") are stitched
- * seamlessly via ExoPlayer playlist items with automatic audio-focus ducking.
+ * Uses zero device text-to-speech. Multi-part phrases
+ * ("Janmarg station, X. Next Janmarg station, Y.") are stitched seamlessly via
+ * ExoPlayer playlist items.
+ *
+ * Audio focus is managed directly via [AudioManager] with
+ * [AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK] because Media3's automatic
+ * AudioFocusManager only supports USAGE_MEDIA and USAGE_GAME, not
+ * USAGE_ASSISTANCE_NAVIGATION_GUIDANCE.
  */
 class ClipAnnouncementPlayer(context: Context) {
 
     private val appContext = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
     private val queue = ConcurrentLinkedQueue<QueuedPlayback>()
+    private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     private var player: ExoPlayer? = null
     private var isPlayingSequence = false
+    private var hasAudioFocus = false
     private var onSpokenListener: ((AnnouncementEvent) -> Unit)? = null
+
+    private val audioFocusRequest: AudioFocusRequest by lazy {
+        val platformAttrs = PlatformAudioAttributes.Builder()
+            .setUsage(PlatformAudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+            .setContentType(PlatformAudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(platformAttrs)
+            .setAcceptsDelayedFocusGain(false)
+            .setOnAudioFocusChangeListener({ focusChange ->
+                if (focusChange == AudioManager.AUDIOFOCUS_LOSS ||
+                    focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+                ) {
+                    hasAudioFocus = false
+                    player?.volume = 0.2f
+                } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN) {
+                    hasAudioFocus = true
+                    player?.volume = 1.0f
+                }
+            }, mainHandler)
+            .build()
+    }
 
     private val wakeLock: PowerManager.WakeLock by lazy {
         val pm = appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -98,6 +132,7 @@ class ClipAnnouncementPlayer(context: Context) {
             isPlayingSequence = false
             player?.release()
             player = null
+            abandonAudioFocus()
             releaseWakeLock()
         }
     }
@@ -111,7 +146,9 @@ class ClipAnnouncementPlayer(context: Context) {
             .build()
 
         return ExoPlayer.Builder(appContext)
-            .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)
+            // Manage focus manually via AudioManager because Media3 rejects automatic
+            // audio focus for USAGE_ASSISTANCE_NAVIGATION_GUIDANCE.
+            .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ false)
             .setHandleAudioBecomingNoisy(false)
             .build()
             .apply {
@@ -119,16 +156,24 @@ class ClipAnnouncementPlayer(context: Context) {
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         if (playbackState == Player.STATE_ENDED) {
                             isPlayingSequence = false
-                            releaseWakeLock()
-                            playNextIfIdle()
+                            if (queue.isEmpty()) {
+                                abandonAudioFocus()
+                                releaseWakeLock()
+                            } else {
+                                playNextIfIdle()
+                            }
                         }
                     }
 
                     override fun onPlayerError(error: PlaybackException) {
                         Log.e(TAG, "ExoPlayer error while playing announcement clip", error)
                         isPlayingSequence = false
-                        releaseWakeLock()
-                        playNextIfIdle()
+                        if (queue.isEmpty()) {
+                            abandonAudioFocus()
+                            releaseWakeLock()
+                        } else {
+                            playNextIfIdle()
+                        }
                     }
                 })
                 player = this
@@ -138,14 +183,17 @@ class ClipAnnouncementPlayer(context: Context) {
     private fun playNextIfIdle() {
         if (isPlayingSequence) return
         val next = queue.poll() ?: run {
+            abandonAudioFocus()
             releaseWakeLock()
             return
         }
 
         isPlayingSequence = true
         acquireWakeLock()
+        requestAudioFocus()
 
         val exo = ensurePlayer()
+        exo.volume = 1.0f
         val items = next.assetPaths.map { path ->
             MediaItem.fromUri(Uri.parse("asset:///$path"))
         }
@@ -153,6 +201,27 @@ class ClipAnnouncementPlayer(context: Context) {
         exo.prepare()
         exo.playWhenReady = true
         onSpokenListener?.invoke(next.event)
+    }
+
+    private fun requestAudioFocus() {
+        if (hasAudioFocus) return
+        try {
+            val result = audioManager.requestAudioFocus(audioFocusRequest)
+            hasAudioFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not request transient audio focus", e)
+        }
+    }
+
+    private fun abandonAudioFocus() {
+        if (!hasAudioFocus) return
+        try {
+            audioManager.abandonAudioFocusRequest(audioFocusRequest)
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not abandon audio focus", e)
+        } finally {
+            hasAudioFocus = false
+        }
     }
 
     private fun resolveAssetPaths(event: AnnouncementEvent): List<String> {
