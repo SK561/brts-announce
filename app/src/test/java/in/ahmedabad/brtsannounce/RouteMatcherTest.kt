@@ -51,13 +51,13 @@ class RouteMatcherTest {
     )
 
     private val allStops = listOf(
-        BrtsStop("sA", "Stop A", "stop_a", 23.0000, 72.5000, hasCoords = true, inRoute = true),
-        BrtsStop("sB", "Stop B", "stop_b", 23.0000, 72.5060, hasCoords = true, inRoute = true),
-        BrtsStop("sC", "Stop C", "stop_c", 23.0000, 72.5120, hasCoords = true, inRoute = true)
+        BrtsStop("sA", name = "Stop A", audioSlug = "stop_a", lat = 23.0000, lon = 72.5000, hasCoords = true, inRoute = true),
+        BrtsStop("sB", name = "Stop B", audioSlug = "stop_b", lat = 23.0000, lon = 72.5060, hasCoords = true, inRoute = true),
+        BrtsStop("sC", name = "Stop C", audioSlug = "stop_c", lat = 23.0000, lon = 72.5120, hasCoords = true, inRoute = true)
     )
 
     private val summaries = listOf(routeEast, routeWest).map { r ->
-        RouteSummary(r.routeId, "routes/${r.routeId}.json", r.routeCode, r.headsign, r.stops.size, r.bbox, true, r.stops.map { it.stopId })
+        RouteSummary(r.routeId, r.agency, "routes/${r.routeId}.json", r.routeCode, r.headsign, r.stops.size, r.bbox, true, r.stops.map { it.stopId })
     }
 
     private fun buildMatcher() = RouteMatcher(allStops, summaries) { id ->

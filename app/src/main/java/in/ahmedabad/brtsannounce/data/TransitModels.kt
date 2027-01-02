@@ -2,13 +2,19 @@ package `in`.ahmedabad.brtsannounce.data
 
 data class BrtsStop(
     val stopId: String,
+    val agency: String = AGENCY_BRT,
     val name: String,
     val audioSlug: String,
     val lat: Double?,
     val lon: Double?,
     val hasCoords: Boolean,
     val inRoute: Boolean
-)
+) {
+    companion object {
+        const val AGENCY_BRT = "brt"
+        const val AGENCY_AMTS = "amts"
+    }
+}
 
 data class LatLon(
     val lat: Double,
@@ -31,6 +37,7 @@ data class BoundingBox(
 
 data class RouteSummary(
     val routeId: String,
+    val agency: String = BrtsStop.AGENCY_BRT,
     val assetFile: String,
     val routeCode: String,
     val headsign: String,
@@ -52,6 +59,7 @@ data class RouteStop(
 
 data class BrtsRoute(
     val routeId: String,
+    val agency: String = BrtsStop.AGENCY_BRT,
     val routeCode: String,
     val customerRouteCode: String,
     val headsign: String,

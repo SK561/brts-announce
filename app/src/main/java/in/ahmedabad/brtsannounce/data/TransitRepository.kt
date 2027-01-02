@@ -38,6 +38,7 @@ class TransitRepository(private val context: Context) {
                 list.add(
                     BrtsStop(
                         stopId = obj.getString("stop_id"),
+                        agency = obj.optString("agency", BrtsStop.AGENCY_BRT),
                         name = obj.getString("name"),
                         audioSlug = obj.getString("audio_slug"),
                         lat = lat,
@@ -71,6 +72,7 @@ class TransitRepository(private val context: Context) {
                 list.add(
                     RouteSummary(
                         routeId = obj.getString("route_id"),
+                        agency = obj.optString("agency", BrtsStop.AGENCY_BRT),
                         assetFile = obj.getString("file"),
                         routeCode = obj.optString("route_code", obj.getString("route_id")),
                         headsign = obj.optString("headsign", ""),
@@ -123,6 +125,7 @@ class TransitRepository(private val context: Context) {
             }
             BrtsRoute(
                 routeId = obj.getString("route_id"),
+                agency = obj.optString("agency", summary.agency),
                 routeCode = obj.optString("route_code", obj.getString("route_id")),
                 customerRouteCode = obj.optString("customer_route_code", obj.optString("route_code", "")),
                 headsign = obj.optString("headsign", ""),

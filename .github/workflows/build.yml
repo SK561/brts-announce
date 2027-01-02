@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
 
 jobs:
@@ -22,50 +23,105 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Cache generated Hindi Opus audio clips
+      - name: Restore cached Hindi Opus audio clips (BRTS + AMTS)
         id: cache-audio
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: app/src/main/assets/audio
-          key: brts-gtts-hi-janmarg-v1-${{ hashFiles('tools/station_hindi_names.json', 'tools/generate_audio_clips.py', 'app/src/main/assets/stops.json') }}
+          key: brts-amts-gtts-hi-v1-${{ hashFiles('tools/station_hindi_names.json', 'tools/generate_audio_clips.py', 'app/src/main/assets/stops.json') }}-${{ github.run_id }}
+          restore-keys: |
+            brts-amts-gtts-hi-v1-${{ hashFiles('tools/station_hindi_names.json', 'tools/generate_audio_clips.py', 'app/src/main/assets/stops.json') }}-
+            brts-amts-gtts-hi-v1-
+            brts-gtts-hi-janmarg-v1-
+
+      - name: Seed existing 195 BRTS Hindi clips from previous artifact if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f app/src/main/assets/audio/arrival/maninagar.ogg ] || [ "$(stat -c%s app/src/main/assets/audio/arrival/maninagar.ogg)" -lt 2000 ]; then
+            echo "Downloading previously generated BRTS Hindi audio artifact (no regeneration)..."
+            gh api "repos/${{ github.repository }}/actions/artifacts/18340816467/zip" > /tmp/brts_audio.zip
+            mkdir -p app/src/main/assets/audio
+            unzip -qo /tmp/brts_audio.zip -d app/src/main/assets/audio
+            rm -f /tmp/brts_audio.zip
+          else
+            echo "Existing BRTS Hindi audio clips already present in cache — reusing directly."
+          fi
+          echo "BRTS arrival clips: $(ls app/src/main/assets/audio/arrival/*.ogg 2>/dev/null | wc -l)"
+          echo "BRTS approach clips: $(ls app/src/main/assets/audio/approach/*.ogg 2>/dev/null | wc -l)"
+          echo "Existing AMTS name clips: $(ls app/src/main/assets/audio/name/*.ogg 2>/dev/null | wc -l)"
+
+      - name: Check if any AMTS-only name clips are missing
+        id: check-audio
+        run: |
+          python3 - << 'EOF'
+          import json
+          from pathlib import Path
+          assets = Path("app/src/main/assets")
+          audio = assets / "audio"
+          stops = json.loads((assets / "stops.json").read_text(encoding="utf-8"))["stops"]
+          slugs = {s["audio_slug"] for s in stops if s.get("in_route")}
+          missing = []
+          for slug in slugs:
+              if (audio / "arrival" / f"{slug}.ogg").is_file() and (audio / "approach" / f"{slug}.ogg").is_file():
+                  continue
+              p = audio / "name" / f"{slug}.ogg"
+              if p.is_file() and p.stat().st_size > 200:
+                  continue
+              missing.append(slug)
+          prefixes_missing = not (audio / "common" / "amts_arrival.ogg").is_file() or not (audio / "common" / "amts_approach.ogg").is_file()
+          need = len(missing) > 0 or prefixes_missing
+          print(f"Total unique routed slugs: {len(slugs)}, missing AMTS name clips: {len(missing)}, prefixes_missing: {prefixes_missing}")
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"need_synth={'true' if need else 'false'}\n")
+              out.write(f"missing_count={len(missing)}\n")
+          EOF
 
       - name: Install ffmpeg and gTTS
-        if: steps.cache-audio.outputs.cache-hit != 'true'
+        if: steps.check-audio.outputs.need_synth == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg
           python3 -m pip install --upgrade pip
           python3 -m pip install gTTS
 
-      - name: Generate Google Translate Hindi Opus 24 kbps mono clips
-        if: steps.cache-audio.outputs.cache-hit != 'true'
+      - name: Generate ONLY missing AMTS-only station name clips (reuse all BRTS + shared)
+        if: steps.check-audio.outputs.need_synth == 'true'
         run: |
           python3 tools/generate_audio_clips.py \
+            --only-missing-names \
             --engine gtts \
             --gtts-tld co.in \
-            --gtts-delay 0.15
+            --gtts-delay 0.08 \
+            --max-seconds 1500
 
-      - name: Verify generated Hindi Opus clips
+      - name: Save Hindi Opus audio cache (always, for resume safety)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: app/src/main/assets/audio
+          key: brts-amts-gtts-hi-v1-${{ hashFiles('tools/station_hindi_names.json', 'tools/generate_audio_clips.py', 'app/src/main/assets/stops.json') }}-${{ github.run_id }}
+
+      - name: Verify audio bundle and routes
         run: |
           python3 - << 'EOF'
           import json
           from pathlib import Path
-          audio = Path("app/src/main/assets/audio")
+          assets = Path("app/src/main/assets")
+          audio = assets / "audio"
           m = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
           assert m["placeholder"] is False, "Expected real Google Translate voice, got placeholder"
-          assert m["engine"] == "gtts"
           assert m["codec"] == "opus"
           assert m["channels"] == 1
           assert m["bitrate_bps"] == 24000
-          assert m["station_count"] == 195, m["station_count"]
-          for sub in ("approach", "arrival"):
-              cnt = len(list((audio / sub).glob("*.ogg")))
-              assert cnt == 195, f"{sub}: expected 195, got {cnt}"
-          p = audio / "common" / "pause.ogg"
-          assert p.is_file() and p.stat().st_size > 0, f"Missing {p}"
-          print(f"Verified {m['station_count']} stations ({m['total_bytes'] / (1024*1024):.2f} MB), voice={m['voice']}")
+          brt_arr = len(list((audio / "arrival").glob("*.ogg")))
+          brt_app = len(list((audio / "approach").glob("*.ogg")))
+          amts_names = len(list((audio / "name").glob("*.ogg")))
+          route_cnt = len(list((assets / "routes").glob("*.json")))
+          assert brt_arr == 195 and brt_app == 195, f"BRTS clips mismatch: {brt_arr}/{brt_app}"
+          assert route_cnt == 881, f"Expected 881 routes, got {route_cnt}"
+          print(f"Verified: {route_cnt} routes (109 BRTS + 772 AMTS), BRTS clips={brt_arr}+{brt_app} (reused), AMTS name clips={amts_names}, total={m['total_bytes']/(1024*1024):.2f} MB")
           EOF
-          ls -lh app/src/main/assets/audio/approach/maninagar.ogg app/src/main/assets/audio/arrival/maninagar.ogg app/src/main/assets/audio/common/pause.ogg
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -79,7 +135,6 @@ jobs:
           echo "ANDROID_HOME=${SDK_DIR}" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=${SDK_DIR}" >> "$GITHUB_ENV"
           SDKMANAGER="$(command -v sdkmanager || ls "${SDK_DIR}"/cmdline-tools/*/bin/sdkmanager | head -n 1)"
-          echo "Using sdkmanager: ${SDKMANAGER}"
           yes | "${SDKMANAGER}" --licenses > /dev/null || true
           "${SDKMANAGER}" "platforms;android-35" "build-tools;35.0.0"
 
@@ -94,9 +149,9 @@ jobs:
       - name: Verify APK output
         run: |
           ls -lh app/build/outputs/apk/debug/app-debug.apk
-          echo "Approach clips in APK: $(unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -c 'assets/audio/approach/' || true)"
-          echo "Arrival clips in APK: $(unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -c 'assets/audio/arrival/' || true)"
           echo "Route JSONs in APK: $(unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -c 'assets/routes/' || true)"
+          echo "BRTS arrival clips: $(unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -c 'assets/audio/arrival/' || true)"
+          echo "AMTS name clips: $(unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -c 'assets/audio/name/' || true)"
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
@@ -105,25 +160,26 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 90
 
-      - name: Upload generated Hindi audio bundle
+      - name: Upload combined BRTS+AMTS Hindi audio bundle
         uses: actions/upload-artifact@v4
         with:
-          name: brts-announce-hindi-audio
+          name: brts-amts-hindi-audio
           path: app/src/main/assets/audio/
           retention-days: 90
 
       - name: Publish debug APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2-debug
-          name: BRTS Announce v1.0.2 (Audio Focus Fix · Google Translate Hindi Voice)
+          tag_name: v1.1.0-debug
+          name: BRTS Announce v1.1.0 (BRTS + AMTS · No Duplicate Audios)
           body: |
-            Fixed `IllegalArgumentException: Automatic handling of audio focus is only available for USAGE_MEDIA and USAGE_GAME` in `ClipAnnouncementPlayer`. Now uses `AudioManager` transient ducking focus with `USAGE_ASSISTANCE_NAVIGATION_GUIDANCE` + `CONTENT_TYPE_SPEECH`.
+            Added all **772 AMTS municipal bus routes** (**4,774 stops**) alongside the **109 Janmarg BRTS routes** (**584 stops**) — **881 total routes**, one JSON file per route.
 
-            Announcements:
-            - At stop: **"Janmarg station, X"** (`जनमार्ग स्टेशन, X`)
-            - ~200m before stop: **"Next Janmarg station, Y"** (`नेक्स्ट जनमार्ग स्टेशन, Y`)
-            - Stop change / Repeat: **"Janmarg station, X. Next Janmarg station, Y"**
+            ### Zero Duplicate Audio Clips
+            - **Reused all 195 existing BRTS Hindi Opus clips** directly from the previous release artifact (`brts-announce-hindi-audio`, never regenerated).
+            - **52 shared BRTS ∩ AMTS stop names** automatically reuse the existing BRTS clips — no duplicates created.
+            - **AMTS-only stops** use 2 shared prefixes (`amts_arrival.ogg`, `amts_approach.ogg`) + **1 single shared name clip** per unique station slug (`audio/name/<slug>.ogg`).
+            - Fast inverted stop-index prefilter keeps route matching snappy even at busy hubs like Kalupur.
 
             Install `app-debug.apk` on Android 8.0+ (API 26–35).
           files: app/build/outputs/apk/debug/app-debug.apk

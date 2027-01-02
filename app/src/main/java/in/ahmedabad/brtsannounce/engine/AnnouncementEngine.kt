@@ -1,54 +1,60 @@
 package `in`.ahmedabad.brtsannounce.engine
 
+import `in`.ahmedabad.brtsannounce.data.BrtsStop
+
 /**
  * Announcement events emitted by [AnnouncementEngine].
- * Each event carries both the exact audio clip slug(s) and a readable phrase for TalkBack / UI.
+ * Each event carries the agency ("brt" or "amts"), audio clip slug(s),
+ * and a readable phrase for TalkBack / UI.
  */
 sealed class AnnouncementEvent {
+    abstract val agency: String
     abstract val displayText: String
     abstract val priority: Int
 
-    /** "Next Janmarg station, Y" (~200 m before stop Y). */
+    protected fun prefixLabel(): String = if (agency == BrtsStop.AGENCY_AMTS) "AMTS stop" else "Janmarg station"
+
+    /** "Next Janmarg station, Y" / "Next AMTS stop, Y" (~200 m before stop Y). */
     data class Approach(
         val stopId: String,
         val stopName: String,
         val audioSlug: String,
-        val distanceMeters: Int
+        val distanceMeters: Int,
+        override val agency: String = BrtsStop.AGENCY_BRT
     ) : AnnouncementEvent() {
-        override val displayText: String = "Next Janmarg station, $stopName"
+        override val displayText: String = "Next ${prefixLabel()}, $stopName"
         override val priority: Int = 2
     }
 
-    /** "Janmarg station, Y" (at stop Y). */
+    /** "Janmarg station, Y" / "AMTS stop, Y" (at stop Y). */
     data class Arrival(
         val stopId: String,
         val stopName: String,
-        val audioSlug: String
+        val audioSlug: String,
+        override val agency: String = BrtsStop.AGENCY_BRT
     ) : AnnouncementEvent() {
-        override val displayText: String = "Janmarg station, $stopName"
+        override val displayText: String = "${prefixLabel()}, $stopName"
         override val priority: Int = 3
     }
 
-    /** "Janmarg station, Y. Next Janmarg station, Z" (when the nearest/current stop changes). */
+    /** "Janmarg station, Y. Next Janmarg station, Z" (or AMTS equivalent) on stop change / repeat. */
     data class NearestChanged(
         val currentStopId: String,
         val currentStopName: String,
         val currentAudioSlug: String,
         val nextStopId: String,
         val nextStopName: String,
-        val nextAudioSlug: String
+        val nextAudioSlug: String,
+        override val agency: String = BrtsStop.AGENCY_BRT
     ) : AnnouncementEvent() {
-        override val displayText: String = "Janmarg station, $currentStopName. Next Janmarg station, $nextStopName"
+        override val displayText: String = "${prefixLabel()}, $currentStopName. Next ${prefixLabel()}, $nextStopName"
         override val priority: Int = 1
     }
 }
 
 /**
  * Pure-Kotlin state machine converting [RouteMatchSnapshot] updates into non-spammy
- * stop announcements:
- *  - "Agla station Y" about 200 m before the next stop
- *  - "Station Y aa gaya" at the stop (<= 55 m)
- *  - "Abhi Y, agla Z" when the nearest/current stop changes
+ * stop announcements for both Janmarg BRTS and AMTS municipal buses.
  */
 class AnnouncementEngine(
     private val approachRadiusMeters: Double = DEFAULT_APPROACH_RADIUS_M,
@@ -81,24 +87,23 @@ class AnnouncementEngine(
             return events
         }
 
-        // If the route changed, reset per-stop arming state while keeping smooth nearest-stop context
         if (lastRouteId != null && lastRouteId != route.routeId) {
             lastApproachedStopId = null
             lastArrivedStopId = null
         }
         lastRouteId = route.routeId
 
+        val agency = route.agency
         val current = snapshot.currentStop
         val next = snapshot.nextStop
         val distCurrent = snapshot.distanceToCurrentStopM
         val distNext = snapshot.distanceToNextStopM
 
-        // Re-arm arrival flag once bus has moved sufficiently away from the last arrived stop
         if (lastArrivedStopId != null && lastArrivedStopId != current.stopId && distCurrent != null && distCurrent > rearmDistanceMeters) {
             lastArrivedStopId = null
         }
 
-        // 1) ARRIVAL: "Station Y aa gaya" when at the current stop (<= 55m)
+        // 1) ARRIVAL: "Janmarg station, X" / "AMTS stop, X" (<= 55m)
         val arrivedNow = distCurrent != null && distCurrent <= arrivalRadiusMeters && lastArrivedStopId != current.stopId
         if (arrivedNow) {
             lastArrivedStopId = current.stopId
@@ -109,14 +114,14 @@ class AnnouncementEngine(
                 AnnouncementEvent.Arrival(
                     stopId = current.stopId,
                     stopName = current.name,
-                    audioSlug = current.audioSlug
+                    audioSlug = current.audioSlug,
+                    agency = agency
                 )
             )
-            // After arrival, skip immediately emitting "Abhi Y, agla Z" for the same stop
             return events
         }
 
-        // 2) APPROACH: "Agla station Y" about 200 m before the next stop
+        // 2) APPROACH: "Next Janmarg station, Y" / "Next AMTS stop, Y" (~200 m before next stop)
         if (next != null && distNext != null &&
             distNext <= approachRadiusMeters &&
             distNext > arrivalRadiusMeters &&
@@ -130,13 +135,14 @@ class AnnouncementEngine(
                     stopId = next.stopId,
                     stopName = next.name,
                     audioSlug = next.audioSlug,
-                    distanceMeters = distNext.toInt()
+                    distanceMeters = distNext.toInt(),
+                    agency = agency
                 )
             )
             return events
         }
 
-        // 3) NEAREST STOP CHANGED: "Abhi Y, agla Z"
+        // 3) NEAREST STOP CHANGED
         val stopChanged = lastCurrentStopId != current.stopId
         if (stopChanged) {
             val prevStopId = lastCurrentStopId
@@ -155,7 +161,8 @@ class AnnouncementEngine(
                         currentAudioSlug = current.audioSlug,
                         nextStopId = next.stopId,
                         nextStopName = next.name,
-                        nextAudioSlug = next.audioSlug
+                        nextAudioSlug = next.audioSlug,
+                        agency = agency
                     )
                 )
             }
@@ -171,6 +178,7 @@ class AnnouncementEngine(
         if (snapshot == null) return null
         val cur = snapshot.currentStop
         val nxt = snapshot.nextStop
+        val routeAgency = snapshot.activeRoute?.agency ?: BrtsStop.AGENCY_BRT
         return when {
             cur != null && nxt != null -> AnnouncementEvent.NearestChanged(
                 currentStopId = cur.stopId,
@@ -178,17 +186,20 @@ class AnnouncementEngine(
                 currentAudioSlug = cur.audioSlug,
                 nextStopId = nxt.stopId,
                 nextStopName = nxt.name,
-                nextAudioSlug = nxt.audioSlug
+                nextAudioSlug = nxt.audioSlug,
+                agency = routeAgency
             )
             cur != null -> AnnouncementEvent.Arrival(
                 stopId = cur.stopId,
                 stopName = cur.name,
-                audioSlug = cur.audioSlug
+                audioSlug = cur.audioSlug,
+                agency = routeAgency
             )
             snapshot.nearestNetworkStop != null -> AnnouncementEvent.Arrival(
                 stopId = snapshot.nearestNetworkStop.stopId,
                 stopName = snapshot.nearestNetworkStop.name,
-                audioSlug = snapshot.nearestNetworkStop.audioSlug
+                audioSlug = snapshot.nearestNetworkStop.audioSlug,
+                agency = snapshot.nearestNetworkStop.agency
             )
             else -> null
         }

@@ -221,11 +221,68 @@ class RouteMatcher(
         }
     }
 
+    private val stopToRoutes: Map<String, List<RouteSummary>> = run {
+        val map = HashMap<String, MutableList<RouteSummary>>(geocodedStops.size)
+        for (summary in routeSummaries) {
+            for (sid in summary.stopIds) {
+                map.getOrPut(sid) { ArrayList(4) }.add(summary)
+            }
+        }
+        map
+    }
+
     private fun collectCandidateRoutes(fix: GpsFix): List<BrtsRoute> {
         val marginLat = BBOX_MARGIN_METERS / GeoMath.METERS_PER_DEG_LAT
         val marginLon = BBOX_MARGIN_METERS / GeoMath.metersPerDegLon(fix.lat)
-        val result = ArrayList<BrtsRoute>()
-        for (summary in routeSummaries) {
+
+        // Sort stops within 750m by distance ascending so routes serving the closest
+        // stops are always evaluated first before hitting MAX_CANDIDATE_ROUTES.
+        val nearbyStops = ArrayList<Pair<Double, String>>(32)
+        for (stop in geocodedStops) {
+            val sLat = stop.lat ?: continue
+            val sLon = stop.lon ?: continue
+            if (abs(sLat - fix.lat) > STOP_PREFILTER_LAT_DEG ||
+                abs(sLon - fix.lon) > STOP_PREFILTER_LON_DEG
+            ) {
+                continue
+            }
+            val d = GeoMath.distanceMeters(fix.lat, fix.lon, sLat, sLon)
+            if (d <= STOP_PREFILTER_RADIUS_M) {
+                nearbyStops.add(d to stop.stopId)
+            }
+        }
+        nearbyStops.sortBy { it.first }
+
+        val candidateSummaries = LinkedHashMap<String, RouteSummary>()
+        for ((_, stopId) in nearbyStops) {
+            stopToRoutes[stopId]?.forEach { summary ->
+                candidateSummaries.putIfAbsent(summary.routeId, summary)
+            }
+        }
+
+        // Always keep locked route in the candidate set while tracking
+        lockedRouteId?.let { locked ->
+            if (!candidateSummaries.containsKey(locked)) {
+                routeSummaries.firstOrNull { it.routeId == locked }?.let {
+                    candidateSummaries[locked] = it
+                }
+            }
+        }
+
+        val source = if (candidateSummaries.isNotEmpty()) {
+            candidateSummaries.values
+        } else {
+            routeSummaries.filter { summary ->
+                val bbox = summary.bbox
+                bbox == null || bbox.containsExpanded(fix.lat, fix.lon, marginLat, marginLon)
+            }
+        }
+
+        val result = ArrayList<BrtsRoute>(source.size.coerceAtMost(MAX_CANDIDATE_ROUTES))
+        for (summary in source) {
+            if (result.size >= MAX_CANDIDATE_ROUTES && summary.routeId != lockedRouteId) {
+                continue
+            }
             val bbox = summary.bbox
             if (bbox != null && !bbox.containsExpanded(fix.lat, fix.lon, marginLat, marginLon)) {
                 continue
@@ -413,6 +470,10 @@ class RouteMatcher(
         const val MAX_ACCEPTABLE_ACCURACY_M = 80f
         const val MAX_CORRIDOR_DISTANCE_M = 150.0
         const val BBOX_MARGIN_METERS = 250.0
+        const val STOP_PREFILTER_RADIUS_M = 750.0
+        const val STOP_PREFILTER_LAT_DEG = 0.008
+        const val STOP_PREFILTER_LON_DEG = 0.009
+        const val MAX_CANDIDATE_ROUTES = 80
         const val MIN_HEADING_DISPLACEMENT_M = 35.0
         const val MIN_PROGRESSION_DISPLACEMENT_M = 60.0
         const val MIN_BEARING_SPEED_MPS = 1.5f

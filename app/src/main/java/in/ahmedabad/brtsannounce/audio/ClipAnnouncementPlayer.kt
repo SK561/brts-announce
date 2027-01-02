@@ -226,14 +226,52 @@ class ClipAnnouncementPlayer(context: Context) {
 
     private fun resolveAssetPaths(event: AnnouncementEvent): List<String> {
         return when (event) {
-            is AnnouncementEvent.Approach -> listOf("audio/approach/${event.audioSlug}.ogg")
-            is AnnouncementEvent.Arrival -> listOf("audio/arrival/${event.audioSlug}.ogg")
-            is AnnouncementEvent.NearestChanged -> listOf(
-                "audio/arrival/${event.currentAudioSlug}.ogg",
-                "audio/common/pause.ogg",
-                "audio/approach/${event.nextAudioSlug}.ogg"
-            )
+            is AnnouncementEvent.Approach -> resolveApproach(event.audioSlug, event.agency)
+            is AnnouncementEvent.Arrival -> resolveArrival(event.audioSlug, event.agency)
+            is AnnouncementEvent.NearestChanged -> {
+                resolveArrival(event.currentAudioSlug, event.agency) +
+                    listOf("audio/common/pause.ogg") +
+                    resolveApproach(event.nextAudioSlug, event.agency)
+            }
         }
+    }
+
+    private fun resolveArrival(slug: String, agency: String): List<String> {
+        val brtPath = "audio/arrival/$slug.ogg"
+        if (agency == `in`.ahmedabad.brtsannounce.data.BrtsStop.AGENCY_AMTS) {
+            val namePath = "audio/name/$slug.ogg"
+            // For the 52 shared BRT+AMTS stop names, no duplicate name clip is generated —
+            // reuse the existing BRTS arrival clip directly.
+            if (assetExists(namePath) && assetExists(AMTS_ARRIVAL_PREFIX)) {
+                return listOf(AMTS_ARRIVAL_PREFIX, namePath)
+            }
+            if (assetExists(brtPath)) return listOf(brtPath)
+            return listOf(namePath)
+        }
+        if (assetExists(brtPath)) return listOf(brtPath)
+        val namePath = "audio/name/$slug.ogg"
+        if (assetExists(namePath) && assetExists(AMTS_ARRIVAL_PREFIX)) {
+            return listOf(AMTS_ARRIVAL_PREFIX, namePath)
+        }
+        return listOf(brtPath)
+    }
+
+    private fun resolveApproach(slug: String, agency: String): List<String> {
+        val brtPath = "audio/approach/$slug.ogg"
+        if (agency == `in`.ahmedabad.brtsannounce.data.BrtsStop.AGENCY_AMTS) {
+            val namePath = "audio/name/$slug.ogg"
+            if (assetExists(namePath) && assetExists(AMTS_APPROACH_PREFIX)) {
+                return listOf(AMTS_APPROACH_PREFIX, namePath)
+            }
+            if (assetExists(brtPath)) return listOf(brtPath)
+            return listOf(namePath)
+        }
+        if (assetExists(brtPath)) return listOf(brtPath)
+        val namePath = "audio/name/$slug.ogg"
+        if (assetExists(namePath) && assetExists(AMTS_APPROACH_PREFIX)) {
+            return listOf(AMTS_APPROACH_PREFIX, namePath)
+        }
+        return listOf(brtPath)
     }
 
     private fun assetExists(path: String): Boolean {
@@ -268,5 +306,7 @@ class ClipAnnouncementPlayer(context: Context) {
         private const val TAG = "ClipAnnouncementPlayer"
         private const val MAX_QUEUE_SIZE = 3
         private const val MAX_PLAYBACK_WAKELOCK_MS = 15_000L
+        private const val AMTS_ARRIVAL_PREFIX = "audio/common/amts_arrival.ogg"
+        private const val AMTS_APPROACH_PREFIX = "audio/common/amts_approach.ogg"
     }
 }

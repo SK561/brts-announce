@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BRTS Announce</string>
-    <string name="subtitle">Ahmedabad Janmarg · Automatic stop announcements</string>
+    <string name="subtitle">Ahmedabad BRTS &amp; AMTS · Automatic stop announcements</string>
 
     <!-- Primary toggle button -->
     <string name="action_start">Start announcing</string>
     <string name="action_stop">Stop announcing</string>
-    <string name="action_start_cd">Start BRTS stop announcements. Double tap to begin automatic GPS tracking and voice alerts even with the screen off.</string>
-    <string name="action_stop_cd">Stop BRTS stop announcements. Double tap to turn off GPS tracking and voice alerts.</string>
+    <string name="action_start_cd">Start BRTS and AMTS stop announcements. Double tap to begin automatic GPS tracking and voice alerts even with the screen off.</string>
+    <string name="action_stop_cd">Stop bus stop announcements. Double tap to turn off GPS tracking and voice alerts.</string>
     <string name="state_active">Active, announcing stops automatically</string>
     <string name="state_stopped">Stopped</string>
 
     <!-- Secondary button -->
     <string name="action_repeat">Announce current stop</string>
-    <string name="action_repeat_cd">Announce current and next BRTS stop out loud now.</string>
+    <string name="action_repeat_cd">Announce current and next bus stop out loud now.</string>
 
     <!-- Status labels -->
     <string name="status_idle_title">Ready</string>
-    <string name="status_idle_detail">Tap Start to automatically detect your BRTS route and speak stops out loud.</string>
+    <string name="status_idle_detail">Tap Start to automatically detect your BRTS or AMTS route and speak stops out loud.</string>
     <string name="status_waiting_gps">Waiting for GPS signal…</string>
-    <string name="status_detecting_route">Detecting BRTS route and direction…</string>
-    <string name="status_tracking">Tracking route %1$s</string>
-    <string name="status_near_stop_no_route">Near a BRTS stop — keep moving to lock route</string>
+    <string name="status_detecting_route">Detecting BRTS / AMTS route and direction…</string>
+    <string name="status_tracking">Tracking %1$s</string>
+    <string name="status_near_stop_no_route">Near a bus stop — keep moving to lock route</string>
 
     <string name="label_route">Route</string>
     <string name="label_current_stop">Current stop</string>
@@ -49,7 +49,7 @@
     <string name="notif_channel_desc">Keeps detecting your BRTS route and speaking stops even when the screen is off.</string>
     <string name="notif_title_active">BRTS Announce active</string>
     <string name="notif_text_waiting">Waiting for GPS to detect your BRTS route…</string>
-    <string name="notif_text_route">Route %1$s · Next: %2$s</string>
+    <string name="notif_text_route">%1$s · Next: %2$s</string>
     <string name="notif_text_stop">Near %1$s</string>
     <string name="notif_action_stop">Stop</string>
     <string name="notif_action_repeat">Repeat</string>

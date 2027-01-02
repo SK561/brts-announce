@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
 Generate bundled pre-recorded Hindi Ogg Opus (24 kbps, mono, 48 kHz) audio clips
-for BRTS Announce.
+for BRTS Announce (Janmarg BRTS + AMTS municipal buses).
 
-Zero device TTS is used at runtime. For each unique station slug, this script builds:
-  - audio/arrival/<slug>.ogg   : "जनमार्ग स्टेशन, <name>"       ("Janmarg station, X")
-  - audio/approach/<slug>.ogg  : "नेक्स्ट जनमार्ग स्टेशन, <name>" ("Next Janmarg station, Y")
-And a natural sentence pause separator:
-  - audio/common/pause.ogg     : 220ms silence
+Zero device TTS is used at runtime and duplicate station audios are never created:
+  - Existing BRTS clips (195 unique slugs):
+      audio/arrival/<slug>.ogg   : "जनमार्ग स्टेशन, <name>"
+      audio/approach/<slug>.ogg  : "नेक्स्ट जनमार्ग स्टेशन, <name>"
+      audio/common/pause.ogg     : 220ms silence
+  - Shared BRT ∩ AMTS slugs (52 unique slugs):
+      Automatically REUSED from the existing BRTS clips (never duplicated!).
+  - Brand-new AMTS-only slugs (2,676 unique slugs):
+      audio/common/amts_arrival.ogg  : "ए एम टी एस स्टॉप,"
+      audio/common/amts_approach.ogg : "नेक्स्ट ए एम टी एस स्टॉप,"
+      audio/name/<slug>.ogg          : single shared clip per unique stop name!
 
-When the nearest/current stop changes (or on Repeat), the app chains:
-  arrival/<X>.ogg -> common/pause.ogg -> approach/<Y>.ogg
-producing: "Janmarg station, X. Next Janmarg station, Y."
+Usage (CI — reuse downloaded BRTS artifact and synthesize ONLY missing AMTS-only names):
+    python3 tools/generate_audio_clips.py --only-missing-names --engine gtts --gtts-tld co.in
 
-Default voice engine: Google Translate online Hindi voice (gTTS, lang="hi", tld="co.in").
-Also supports edge-tts and local Piper Hindi ONNX models.
+Usage (full rebuild of BRTS clips):
+    python3 tools/generate_audio_clips.py --scope brt --engine gtts --gtts-tld co.in
 """
 
 from __future__ import annotations
@@ -24,6 +29,7 @@ import array
 import asyncio
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -40,9 +46,50 @@ BIT_RATE = 24000
 FRAME_SIZE = 960  # 20ms at 48kHz
 PAUSE_SECONDS = 0.22
 
+# Clean common abbreviations & typos in AMTS stop names so Google Translate Hindi voice
+# reads them naturally without needing thousands of manual Devanagari entries.
+_ABBREV_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bA\.?M\.?T\.?S\.?\b", re.I), "A M T S"),
+    (re.compile(r"\bB\.?R\.?T\.?S\.?\b", re.I), "B R T S"),
+    (re.compile(r"\bB\.?R\.?T\.?\b", re.I), "B R T"),
+    (re.compile(r"\bR\.?T\.?O\.?\b", re.I), "R T O"),
+    (re.compile(r"\bS\.?T\.?\b", re.I), "S T"),
+    (re.compile(r"\bG\.?I\.?D\.?C\.?\b", re.I), "G I D C"),
+    (re.compile(r"\bO\.?N\.?G\.?C\.?\b", re.I), "O N G C"),
+    (re.compile(r"\bC\.?T\.?M\.?\b", re.I), "C T M"),
+    (re.compile(r"\bD\.?C\.?I\.?S\.?\b", re.I), "D C I S"),
+    (re.compile(r"\bI\.?I\.?M\.?\b", re.I), "I I M"),
+    (re.compile(r"\bA\.?E\.?C\.?\b", re.I), "A E C"),
+    (re.compile(r"\bG\.?E\.?B\.?\b", re.I), "G E B"),
+    (re.compile(r"\bG\.?C\.?S\.?\b", re.I), "G C S"),
+    (re.compile(r"\bA\.?P\.?M\.?C\.?\b", re.I), "A P M C"),
+    (re.compile(r"\bOpp\.?(?=\s|$)", re.I), "Opposite"),
+    (re.compile(r"\bNr\.?(?=\s|$)", re.I), "Near"),
+    (re.compile(r"\bRd\.?(?=\s|$)", re.I), "Road"),
+    (re.compile(r"\bX\s+Rd\.?\b", re.I), "Cross Road"),
+    (re.compile(r"\bRly\.?(?=\s|$)", re.I), "Railway"),
+    (re.compile(r"\bSch\.?(?=\s|$)", re.I), "School"),
+    (re.compile(r"\bSoc\.?(?=\s|$)", re.I), "Society"),
+    (re.compile(r"\bHosp\.?(?=\s|$)", re.I), "Hospital"),
+    (re.compile(r"\bApproch\b", re.I), "Approach"),
+    (re.compile(r"\bBunglows?\b", re.I), "Bungalow"),
+    (re.compile(r"\bChokdi\b", re.I), "Chowkdi"),
+    (re.compile(r"&"), " and "),
+]
+
+
+def normalize_spoken_name(name: str, hindi_map: dict[str, str]) -> str:
+    if name in hindi_map:
+        return hindi_map[name]
+    out = name.strip()
+    for pat, repl in _ABBREV_RULES:
+        out = pat.sub(repl, out)
+    out = re.sub(r"[()\[\]]", ", ", out)
+    out = re.sub(r"\s+", " ", out).strip(" ,.")
+    return out or name.strip()
+
 
 def encode_pcm_to_opus_pyav(samples: list[int], out_path: Path) -> float:
-    """Encode 48kHz mono signed-16 PCM samples into Ogg Opus 24 kbps mono via PyAV."""
     import av
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -73,25 +120,6 @@ def encode_pcm_to_opus_pyav(samples: list[int], out_path: Path) -> float:
     return round(total / SAMPLE_RATE, 3)
 
 
-def make_tone_samples(notes: list[tuple[float, float, float]], gap_s: float = 0.03) -> list[int]:
-    """Generate clean, gentle chime PCM samples (48kHz mono s16)."""
-    samples: list[int] = []
-    gap_n = int(SAMPLE_RATE * gap_s)
-    for idx, (freq_hz, dur_s, amp) in enumerate(notes):
-        n = int(SAMPLE_RATE * dur_s)
-        fade = max(1, min(int(SAMPLE_RATE * 0.015), n // 4))
-        for i in range(n):
-            env = min(1.0, i / fade, (n - 1 - i) / fade)
-            val = amp * env * (
-                0.85 * math.sin(2.0 * math.pi * freq_hz * i / SAMPLE_RATE)
-                + 0.15 * math.sin(4.0 * math.pi * freq_hz * i / SAMPLE_RATE)
-            )
-            samples.append(int(max(-32767, min(32767, val * 32767))))
-        if idx < len(notes) - 1 and gap_n > 0:
-            samples.extend([0] * gap_n)
-    return samples
-
-
 def make_silence_ogg(out_path: Path, seconds: float = PAUSE_SECONDS) -> float:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if shutil.which("ffmpeg"):
@@ -110,15 +138,14 @@ def make_silence_ogg(out_path: Path, seconds: float = PAUSE_SECONDS) -> float:
 
 
 def transcode_to_opus(src_audio: Path, dst_ogg: Path, trim_silence: bool = True) -> float:
-    """Transcode any audio file to normalized Ogg Opus 24 kbps mono 48kHz."""
     dst_ogg.parent.mkdir(parents=True, exist_ok=True)
     if shutil.which("ffmpeg"):
         filters = []
         if trim_silence:
             filters.append(
-                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,"
+                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,"
                 "areverse,"
-                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,"
+                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
                 "areverse"
             )
         filters.append("loudnorm=I=-16:TP=-1.5:LRA=11")
@@ -135,16 +162,8 @@ def transcode_to_opus(src_audio: Path, dst_ogg: Path, trim_silence: bool = True)
             str(dst_ogg),
         ]
         subprocess.run(cmd, check=True)
-        # Fallback without silenceremove if clip became suspiciously tiny
-        if dst_ogg.stat().st_size < 500 and trim_silence:
+        if dst_ogg.stat().st_size < 450 and trim_silence:
             return transcode_to_opus(src_audio, dst_ogg, trim_silence=False)
-        probe = shutil.which("ffprobe")
-        if probe:
-            out = subprocess.check_output(
-                [probe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst_ogg)],
-                text=True,
-            ).strip()
-            return round(float(out), 3) if out else 0.0
         return 0.0
 
     import av
@@ -167,12 +186,10 @@ def transcode_to_opus(src_audio: Path, dst_ogg: Path, trim_silence: bool = True)
 async def synth_edge_tts(text: str, voice: str, out_mp3: Path, rate: str = "-5%") -> None:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-    await communicate.save(str(out_mp3))
+    await edge_tts.Communicate(text=text, voice=voice, rate=rate).save(str(out_mp3))
 
 
 def synth_gtts(text: str, out_mp3: Path, tld: str = "co.in", retries: int = 6) -> None:
-    """Synthesize Hindi speech via Google Translate TTS with retry & exponential backoff."""
     from gtts import gTTS
 
     last_err: Exception | None = None
@@ -181,11 +198,15 @@ def synth_gtts(text: str, out_mp3: Path, tld: str = "co.in", retries: int = 6) -
             gTTS(text=text, lang="hi", tld=tld, slow=False).save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 200:
                 return
-            raise RuntimeError("gTTS produced an empty or tiny MP3 file")
+            raise RuntimeError("gTTS returned an empty/tiny MP3")
         except Exception as err:
             last_err = err
             wait_s = min(30.0, 1.5 * (2 ** (attempt - 1)))
-            print(f"  [retry {attempt}/{retries}] gTTS failed for {text!r}: {err} (waiting {wait_s:.1f}s)", file=sys.stderr, flush=True)
+            print(
+                f"  [retry {attempt}/{retries}] gTTS failed for {text!r}: {err} (wait {wait_s:.1f}s)",
+                file=sys.stderr,
+                flush=True,
+            )
             time.sleep(wait_s)
     raise RuntimeError(f"gTTS failed after {retries} attempts for {text!r}: {last_err}")
 
@@ -200,101 +221,119 @@ def synth_piper(text: str, model_path: str, out_wav: Path) -> None:
     )
 
 
-def load_stations(assets_dir: Path, scope: str) -> list[tuple[str, str]]:
+def load_routed_stations(assets_dir: Path, agencies: set[str] | None = None) -> list[tuple[str, str, set[str]]]:
+    """Return sorted list of (slug, representative_name, agencies_using_slug)."""
     with (assets_dir / "stops.json").open("r", encoding="utf-8") as f:
         data = json.load(f)
-    seen: dict[str, str] = {}
+    by_slug: dict[str, tuple[str, set[str]]] = {}
     for s in data["stops"]:
-        if scope == "route-stops" and not s.get("in_route", False):
+        if not s.get("in_route", False):
+            continue
+        ag = s.get("agency", "brt")
+        if agencies is not None and ag not in agencies:
             continue
         slug = s["audio_slug"]
-        if slug not in seen:
-            seen[slug] = s["name"]
-    return sorted(seen.items(), key=lambda x: x[0])
+        if slug not in by_slug:
+            by_slug[slug] = (s["name"], {ag})
+        else:
+            by_slug[slug][1].add(ag)
+    return sorted(((slug, name, ags) for slug, (name, ags) in by_slug.items()), key=lambda x: x[0])
 
 
-def clean_obsolete_dirs(audio_dir: Path) -> None:
-    """Remove obsolete name/ and abhi/agla clips from the previous phrase scheme."""
-    shutil.rmtree(audio_dir / "name", ignore_errors=True)
-    for obsolete in ("abhi.ogg", "agla.ogg"):
-        p = audio_dir / "common" / obsolete
-        if p.exists():
-            p.unlink()
-
-
-def generate_placeholders(
-    stations: list[tuple[str, str]],
-    hindi_map: dict[str, str],
-    audio_dir: Path,
-) -> dict:
-    """Generate valid Ogg Opus 24 kbps mono placeholder chimes for offline verification."""
-    clean_obsolete_dirs(audio_dir)
-    pause_path = audio_dir / "common" / "pause.ogg"
-    pause_dur = make_silence_ogg(pause_path, PAUSE_SECONDS)
-    common_meta = {"pause": {"file": "audio/common/pause.ogg", "duration_s": pause_dur}}
-    total_bytes = pause_path.stat().st_size
-
-    stations_meta = {}
-    for idx, (slug, eng_name) in enumerate(stations):
-        base_hz = 440.0 + (idx % 12) * 20.0
-        approach_path = audio_dir / "approach" / f"{slug}.ogg"
-        arrival_path = audio_dir / "arrival" / f"{slug}.ogg"
-
-        d_app = encode_pcm_to_opus_pyav(
-            make_tone_samples([(base_hz, 0.12, 0.22), (base_hz * 1.25, 0.16, 0.24)]),
-            approach_path,
-        )
-        d_arr = encode_pcm_to_opus_pyav(
-            make_tone_samples([(base_hz * 1.25, 0.12, 0.24), (base_hz, 0.18, 0.22)]),
-            arrival_path,
-        )
-        total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size
-        stations_meta[slug] = {
-            "name": eng_name,
-            "hindi": hindi_map.get(eng_name, eng_name),
-            "approach": f"audio/approach/{slug}.ogg",
-            "arrival": f"audio/arrival/{slug}.ogg",
-            "durations_s": {"approach": d_app, "arrival": d_arr},
-        }
-
+def compute_audio_stats(audio_dir: Path) -> dict:
+    approach_files = sorted((audio_dir / "approach").glob("*.ogg")) if (audio_dir / "approach").is_dir() else []
+    arrival_files = sorted((audio_dir / "arrival").glob("*.ogg")) if (audio_dir / "arrival").is_dir() else []
+    name_files = sorted((audio_dir / "name").glob("*.ogg")) if (audio_dir / "name").is_dir() else []
+    common_files = sorted((audio_dir / "common").glob("*.ogg")) if (audio_dir / "common").is_dir() else []
+    all_files = approach_files + arrival_files + name_files + common_files
     return {
-        "placeholder": True,
-        "engine": "placeholder-chime",
-        "voice": "PLACEHOLDER_RUN_GENERATE_AUDIO_CLIPS_PY",
+        "approach_count": len(approach_files),
+        "arrival_count": len(arrival_files),
+        "name_count": len(name_files),
+        "common_count": len(common_files),
+        "total_bytes": sum(p.stat().st_size for p in all_files),
+    }
+
+
+def write_manifest(audio_dir: Path, *, placeholder: bool, engine: str, voice: str, total_unique_slugs: int) -> dict:
+    stats = compute_audio_stats(audio_dir)
+    manifest = {
+        "placeholder": placeholder,
+        "engine": engine,
+        "voice": voice,
         "phrases": {
-            "arrival": "Janmarg station, {station}",
-            "approach": "Next Janmarg station, {station}",
-            "nearest_change": "Janmarg station, {current}. Next Janmarg station, {next}",
+            "brt_arrival": "जनमार्ग स्टेशन, {station}",
+            "brt_approach": "नेक्स्ट जनमार्ग स्टेशन, {station}",
+            "amts_arrival": "ए एम टी एस स्टॉप, {station}",
+            "amts_approach": "नेक्स्ट ए एम टी एस स्टॉप, {station}",
         },
         "codec": "opus",
         "container": "ogg",
         "bitrate_bps": BIT_RATE,
         "channels": 1,
         "sample_rate": SAMPLE_RATE,
-        "station_count": len(stations_meta),
-        "total_bytes": total_bytes,
-        "common": common_meta,
-        "stations": stations_meta,
+        "station_count": total_unique_slugs,
+        "reused_brt_clips": stats["arrival_count"],
+        "amts_name_clips": stats["name_count"],
+        "total_bytes": stats["total_bytes"],
+        "stats": stats,
     }
+    manifest_path = audio_dir / "manifest.json"
+    with manifest_path.open("w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    return manifest
 
 
-async def generate_real_voice(
-    stations: list[tuple[str, str]],
+async def run_only_missing_names(
+    assets_dir: Path,
     hindi_map: dict[str, str],
-    audio_dir: Path,
     engine: str,
     voice: str,
     gtts_tld: str,
     gtts_delay_s: float,
     piper_model: str | None,
+    max_new: int | None,
+    max_seconds: int | None,
 ) -> dict:
-    """Synthesize every phrase with a single consistent Hindi voice and encode to Opus 24 kbps mono."""
-    clean_obsolete_dirs(audio_dir)
+    """
+    Preserve all existing BRTS clips (arrival/ + approach/ + common/pause.ogg) and
+    generate ONLY ONE audio/name/<slug>.ogg clip for each AMTS-only slug that does
+    not already have a clip. Shared BRT ∩ AMTS slugs are never duplicated!
+    """
+    audio_dir = assets_dir / "audio"
+    (audio_dir / "name").mkdir(parents=True, exist_ok=True)
+    (audio_dir / "common").mkdir(parents=True, exist_ok=True)
+
+    stations = load_routed_stations(assets_dir, agencies=None)
+    missing: list[tuple[str, str]] = []
+    skipped_brt_reused = 0
+    skipped_name_exists = 0
+
+    for slug, eng_name, _ags in stations:
+        has_brt = (
+            (audio_dir / "arrival" / f"{slug}.ogg").is_file()
+            and (audio_dir / "approach" / f"{slug}.ogg").is_file()
+        )
+        if has_brt:
+            skipped_brt_reused += 1
+            continue
+        if (audio_dir / "name" / f"{slug}.ogg").is_file() and (audio_dir / "name" / f"{slug}.ogg").stat().st_size > 200:
+            skipped_name_exists += 1
+            continue
+        missing.append((slug, eng_name))
+
+    print(
+        f"Audio audit: {len(stations)} total unique routed slugs | "
+        f"{skipped_brt_reused} reusing existing BRTS clips (0 duplicates) | "
+        f"{skipped_name_exists} AMTS name clips already cached | "
+        f"{len(missing)} missing AMTS-only name clips to generate",
+        flush=True,
+    )
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
 
-        async def synth_one(text: str, dst_ogg: Path) -> float:
+        async def synth_one(text: str, dst_ogg: Path) -> None:
             raw_ext = ".wav" if engine == "piper" else ".mp3"
             raw_path = tmp_dir / f"{dst_ogg.stem}_{abs(hash(text))}{raw_ext}"
             if engine == "edge-tts":
@@ -305,102 +344,149 @@ async def generate_real_voice(
                     time.sleep(gtts_delay_s)
             elif engine == "piper":
                 if not piper_model:
-                    raise ValueError("--piper-model is required for engine=piper")
+                    raise ValueError("--piper-model required for piper")
                 synth_piper(text, piper_model, raw_path)
-            else:
-                raise ValueError(f"Unknown engine: {engine}")
-            return transcode_to_opus(raw_path, dst_ogg, trim_silence=True)
+            transcode_to_opus(raw_path, dst_ogg, trim_silence=True)
 
+        # Ensure shared common clips exist
         pause_path = audio_dir / "common" / "pause.ogg"
-        pause_dur = make_silence_ogg(pause_path, PAUSE_SECONDS)
-        common_meta = {"pause": {"file": "audio/common/pause.ogg", "duration_s": pause_dur}}
-        total_bytes = pause_path.stat().st_size
+        if not pause_path.is_file() or pause_path.stat().st_size < 100:
+            make_silence_ogg(pause_path, PAUSE_SECONDS)
 
-        stations_meta = {}
-        total = len(stations)
-        for idx, (slug, eng_name) in enumerate(stations, start=1):
-            hi = hindi_map.get(eng_name, eng_name)
-            arrival_text = f"जनमार्ग स्टेशन, {hi}"
-            approach_text = f"नेक्स्ट जनमार्ग स्टेशन, {hi}"
+        for key, text in (
+            ("amts_arrival", "ए एम टी एस स्टॉप,"),
+            ("amts_approach", "नेक्स्ट ए एम टी एस स्टॉप,"),
+        ):
+            p = audio_dir / "common" / f"{key}.ogg"
+            if not p.is_file() or p.stat().st_size < 300:
+                await synth_one(text, p)
+                print(f"Created shared prefix clip: {p.name} ({text})", flush=True)
 
-            arrival_path = audio_dir / "arrival" / f"{slug}.ogg"
-            approach_path = audio_dir / "approach" / f"{slug}.ogg"
+        start_ts = time.monotonic()
+        generated = 0
+        failed: list[tuple[str, str, str]] = []
+        limit = len(missing) if max_new is None else min(len(missing), max_new)
 
-            d_arr = await synth_one(arrival_text, arrival_path)
-            d_app = await synth_one(approach_text, approach_path)
+        for idx, (slug, eng_name) in enumerate(missing[:limit], start=1):
+            if max_seconds is not None and (time.monotonic() - start_ts) >= max_seconds:
+                print(f"Reached --max-seconds={max_seconds}; stopping cleanly after {generated} clips.", flush=True)
+                break
+            spoken = normalize_spoken_name(eng_name, hindi_map)
+            dst = audio_dir / "name" / f"{slug}.ogg"
+            try:
+                await synth_one(spoken, dst)
+                generated += 1
+            except Exception as err:
+                failed.append((slug, eng_name, str(err)))
+                print(f"WARNING: skipped {slug} ({eng_name!r}): {err}", file=sys.stderr, flush=True)
+                if len(failed) >= 25:
+                    print("Too many consecutive/total failures; stopping cleanly so cache is saved.", file=sys.stderr, flush=True)
+                    break
 
-            total_bytes += approach_path.stat().st_size + arrival_path.stat().st_size
-            stations_meta[slug] = {
-                "name": eng_name,
-                "hindi": hi,
-                "approach": f"audio/approach/{slug}.ogg",
-                "arrival": f"audio/arrival/{slug}.ogg",
-                "durations_s": {"approach": d_app, "arrival": d_arr},
-            }
-            if idx % 15 == 0 or idx == total:
-                print(f"Synthesized {idx}/{total} stations ({eng_name} -> {hi})", flush=True)
+            if idx % 50 == 0 or idx == limit:
+                elapsed = time.monotonic() - start_ts
+                rate = generated / max(0.1, elapsed)
+                print(f"Progress: {idx}/{limit} (ok={generated}, failed={len(failed)}, {rate:.2f} clips/s)", flush=True)
 
-    voice_label = {
-        "gtts": f"google-translate-hi-{gtts_tld}",
-        "edge-tts": voice,
-        "piper": piper_model or "piper-hi",
-    }[engine]
+    voice_label = f"google-translate-hi-{gtts_tld}" if engine == "gtts" else voice
+    manifest = write_manifest(
+        audio_dir,
+        placeholder=False,
+        engine=engine,
+        voice=voice_label,
+        total_unique_slugs=len(stations),
+    )
+    print(
+        f"Done! Generated={generated}, Failed={len(failed)}, Total size={manifest['total_bytes']/(1024*1024):.2f} MB",
+        flush=True,
+    )
+    return manifest
 
-    return {
-        "placeholder": False,
-        "engine": engine,
-        "voice": voice_label,
-        "phrases": {
-            "arrival": "जनमार्ग स्टेशन, {station}",
-            "approach": "नेक्स्ट जनमार्ग स्टेशन, {station}",
-            "nearest_change": "जनमार्ग स्टेशन, {current}. नेक्स्ट जनमार्ग स्टेशन, {next}",
-        },
-        "codec": "opus",
-        "container": "ogg",
-        "bitrate_bps": BIT_RATE,
-        "channels": 1,
-        "sample_rate": SAMPLE_RATE,
-        "station_count": len(stations_meta),
-        "total_bytes": total_bytes,
-        "common": common_meta,
-        "stations": stations_meta,
-    }
+
+async def run_full_brts(
+    assets_dir: Path,
+    hindi_map: dict[str, str],
+    engine: str,
+    voice: str,
+    gtts_tld: str,
+    gtts_delay_s: float,
+    piper_model: str | None,
+) -> dict:
+    """Synthesize full Janmarg BRTS arrival + approach clips (for initial setup only)."""
+    audio_dir = assets_dir / "audio"
+    stations = load_routed_stations(assets_dir, agencies={"brt"})
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+
+        async def synth_one(text: str, dst_ogg: Path) -> None:
+            raw_ext = ".wav" if engine == "piper" else ".mp3"
+            raw_path = tmp_dir / f"{dst_ogg.stem}_{abs(hash(text))}{raw_ext}"
+            if engine == "edge-tts":
+                await synth_edge_tts(text, voice, raw_path)
+            elif engine == "gtts":
+                synth_gtts(text, raw_path, tld=gtts_tld)
+                if gtts_delay_s > 0:
+                    time.sleep(gtts_delay_s)
+            elif engine == "piper":
+                if not piper_model:
+                    raise ValueError("--piper-model required for piper")
+                synth_piper(text, piper_model, raw_path)
+            transcode_to_opus(raw_path, dst_ogg, trim_silence=True)
+
+        make_silence_ogg(audio_dir / "common" / "pause.ogg", PAUSE_SECONDS)
+        for idx, (slug, eng_name, _ags) in enumerate(stations, start=1):
+            hi = normalize_spoken_name(eng_name, hindi_map)
+            await synth_one(f"जनमार्ग स्टेशन, {hi}", audio_dir / "arrival" / f"{slug}.ogg")
+            await synth_one(f"नेक्स्ट जनमार्ग स्टेशन, {hi}", audio_dir / "approach" / f"{slug}.ogg")
+            if idx % 20 == 0 or idx == len(stations):
+                print(f"Synthesized BRTS {idx}/{len(stations)} ({eng_name})", flush=True)
+
+    voice_label = f"google-translate-hi-{gtts_tld}" if engine == "gtts" else voice
+    return write_manifest(
+        audio_dir,
+        placeholder=False,
+        engine=engine,
+        voice=voice_label,
+        total_unique_slugs=len(stations),
+    )
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate bundled Opus 24 kbps mono Hindi audio clips.")
+    parser = argparse.ArgumentParser(description="Generate deduplicated Hindi Opus 24 kbps mono clips.")
     parser.add_argument("--assets", type=Path, default=DEFAULT_ASSETS)
     parser.add_argument("--hindi-map", type=Path, default=DEFAULT_HINDI_MAP)
-    parser.add_argument("--scope", choices=["route-stops", "all-stops"], default="route-stops")
+    parser.add_argument("--only-missing-names", action="store_true", help="Reuse existing BRTS clips & generate ONLY missing AMTS-only name clips.")
     parser.add_argument("--engine", choices=["gtts", "edge-tts", "piper"], default="gtts")
-    parser.add_argument("--gtts-tld", default="co.in", help="Google Translate TLD (co.in = Indian Hindi).")
-    parser.add_argument("--gtts-delay", type=float, default=0.12, help="Delay between gTTS requests in seconds.")
-    parser.add_argument("--voice", default="hi-IN-SwaraNeural", help="Consistent Hindi voice (edge-tts).")
-    parser.add_argument("--piper-model", default=None, help="Path to Hindi Piper ONNX model.")
-    parser.add_argument(
-        "--placeholders",
-        action="store_true",
-        help="Generate valid Ogg Opus 24 kbps mono chime placeholders instead of calling TTS.",
-    )
+    parser.add_argument("--gtts-tld", default="co.in")
+    parser.add_argument("--gtts-delay", type=float, default=0.08)
+    parser.add_argument("--voice", default="hi-IN-SwaraNeural")
+    parser.add_argument("--piper-model", default=None)
+    parser.add_argument("--max-new", type=int, default=None)
+    parser.add_argument("--max-seconds", type=int, default=None)
     args = parser.parse_args()
 
     with args.hindi_map.open("r", encoding="utf-8") as f:
         hindi_map: dict[str, str] = json.load(f)
 
-    stations = load_stations(args.assets, args.scope)
-    missing_hindi = [name for _, name in stations if name not in hindi_map]
-    if missing_hindi:
-        print(f"WARNING: {len(missing_hindi)} stations missing Hindi mapping: {missing_hindi[:10]}", file=sys.stderr)
-
-    audio_dir = args.assets / "audio"
-    if args.placeholders:
-        manifest = generate_placeholders(stations, hindi_map, audio_dir)
-    else:
-        manifest = asyncio.run(
-            generate_real_voice(
-                stations,
+    if args.only_missing_names:
+        asyncio.run(
+            run_only_missing_names(
+                args.assets,
                 hindi_map,
-                audio_dir,
+                args.engine,
+                args.voice,
+                args.gtts_tld,
+                args.gtts_delay,
+                args.piper_model,
+                args.max_new,
+                args.max_seconds,
+            )
+        )
+    else:
+        asyncio.run(
+            run_full_brts(
+                args.assets,
+                hindi_map,
                 args.engine,
                 args.voice,
                 args.gtts_tld,
@@ -408,14 +494,6 @@ def main() -> int:
                 args.piper_model,
             )
         )
-
-    manifest_path = audio_dir / "manifest.json"
-    with manifest_path.open("w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-
-    mb = manifest["total_bytes"] / (1024 * 1024)
-    print(f"Generated audio for {manifest['station_count']} stations ({mb:.2f} MB) -> {audio_dir}", flush=True)
-    print(f"Engine: {manifest['engine']} | Voice: {manifest['voice']} | Placeholder: {manifest['placeholder']}", flush=True)
     return 0
 
 

@@ -217,6 +217,11 @@ class BrtsForegroundService : LifecycleService() {
             }
 
             val route = snapshot.activeRoute
+            val routeLabel = route?.let {
+                val prefix = if (it.agency == `in`.ahmedabad.brtsannounce.data.BrtsStop.AGENCY_AMTS) "AMTS" else "BRTS"
+                val code = it.customerRouteCode.ifBlank { it.routeCode }
+                "$prefix $code"
+            }
             val curName = snapshot.currentStop?.name ?: snapshot.nearestNetworkStop?.name
             val nextName = snapshot.nextStop?.name
             val nextDist = snapshot.distanceToNextStopM?.toInt()
@@ -224,7 +229,7 @@ class BrtsForegroundService : LifecycleService() {
             _state.value = _state.value.copy(
                 isRunning = true,
                 hasGpsFix = true,
-                routeCode = route?.customerRouteCode ?: route?.routeCode,
+                routeCode = routeLabel,
                 routeHeadsign = route?.headsign,
                 isRouteLocked = snapshot.isLocked,
                 currentStopName = curName,
@@ -232,7 +237,7 @@ class BrtsForegroundService : LifecycleService() {
                 nextStopDistanceM = nextDist
             )
 
-            updateNotification(route?.customerRouteCode, curName, nextName)
+            updateNotification(routeLabel, curName, nextName)
         }
     }
 
